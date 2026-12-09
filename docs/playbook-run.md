@@ -459,3 +459,172 @@ placeholders: none on this page.
 
 ---
 
+## Prompt 9: Individual service pages (the 9 topic pages), one page at a time
+
+Each topic page was reviewed on its own, in order, with tools/qa/page_audit.py (new: title, description, H1, lead,
+CTAs, first paragraph, H2s, design treatments, books on the page and their categories, FAQ count against the FAQPage
+JSON-LD, sources, related links, word count, dashes) and its full text read by hand; then fixed, rebuilt and checked
+(raw HTML with seo_raw.py and check.py, browser with browser_qa.js at 1440 and 390, duplication with similarity.py).
+The hero on every topic page is a collage of real covers, not a 1920x1080 photo, by the approved brief (see Prompt 3);
+it is never lazy-loaded. Facts on these pages (Barna, Pew, NAEYC, AAP, CDC, libraries and so on) were researched and
+independently fact-checked by separate agents in the Nov 12 build (docs/fact-check.md, docs/research-notes.md); this run
+re-read every claim against its listed source titles and changed no research claim, so any claim added in this run is
+about Maurice's own books and comes from his own published book pages.
+
+### 9.1 Christian children's books (/christian-childrens-books/)
+
+Main keyword "childrens books christian" (2.4K): in the title, H1, first paragraph and URL. Content against the prompt:
+what it is and why (faith talk at home, Barna and Pew findings), who it is for (parents, grandparents), what is on the
+shelf (names of God, prayer and thanks, verses on the cover, faith stories, Bible stories), process (4 reading tips),
+the full shelf of every Christian book, KJV verse (Deuteronomy 6:7), 5 sources, 4 FAQs (visible and in JSON-LD), all
+other topic pages, Amazon CTA. Design treatments: shelf-contents columns, numbered tips beside a cover collage, verse
+box.
+
+Problems found and fixed:
+- The hero line said "Sixty-five Christian children's books" and the main button "See all 65 Christian books", typed
+  by hand; the shelf now holds 67. Both now come from the data ("67 ... See all 67 Christian books").
+- The two newest Christian books (the 70 Names of God for Kids workbooks) were on the shelf (Prompt 4) but nowhere in
+  the writing. Added "Bible workbooks for ages 7 to 12" as the first item under "What you will find on this shelf",
+  added them to the FAQ "What Christian books work for 6, 7 and 8 year olds?", and put Book 1's cover first in the
+  hero collage (8 covers, as before). Ages 7 to 12 is printed on both covers, so it is a confirmed fact, not a guess.
+
+Checks after the change: 67 books on the page, all category christian, no duplicates; 4 FAQs = 4 JSON-LD questions; 5
+sources; 0 dashes; seo_raw PASS; check.py 0 errors; browser_qa.js 1440 and 390: 0 problems on this page; topic-page
+duplication max 1.51% (no pair over 15%).
+
+### 9.2 Bible story books for kids (/bible-story-books-for-kids/)
+
+Main keyword "bible stories for preschoolers" (5.4K): title, H1, first paragraph; URL keeps the approved slug from
+SERVICES.md. Content: why short, repeated stories work (ZERO TO THREE), what to expect at 3, 4 and 5 (CDC milestones,
+three-step age row), the 9 Bible story books in Bible order (Creation to Easter), a 10-story starter list with book and
+chapter (each reference checked: Genesis 1-2, 6-9, 11; Exodus 2, 14; 1 Samuel 17; 1 Kings 17; Jonah 1-2; Luke 2; Mark
+10), how to read with a young child (dialogic reading, Reading Rockets), 2 Timothy 3:15 (KJV), 5 sources, 5 FAQs.
+Design treatments: age row, numbered starter list, verse box.
+
+Problem found and fixed: the FAQ "What is a good Bible story book for a 3, 5 or 10 year old?" said the site has no
+books with an age. That is no longer true. It now says most books do not state an age, and points a 10 year old to the
+two 70 Names of God for Kids workbooks (ages 7 to 12, a short Bible story for every name).
+
+Checks: 9 books, all christian, each title a Bible story, person or holy day; 5 FAQs = 5 JSON-LD questions; 0 dashes.
+
+### 9.3 Bedtime stories for kids (/bedtime-stories-for-kids/)
+
+Main keyword "bedtime stories for kids" (33.1K): title, H1, first paragraph, URL. Content: why a nightly story helps
+(2018 review of bedtime routine studies, with its own caution that bonding effects are still being studied; Reach Out
+and Read), the 9 bedtime titles (night, nocturnal, moon, stars, lullaby or sleep in the name), the AAP's brush, book,
+bed routine with six practical tips, CDC sleep hours for ages 3 to 5, short stories for busy nights, Bible bedtime
+stories with Psalm 4:8 (KJV), 6 sources, 5 FAQs. Design treatments: routine tip grid, verse box.
+
+Read in full; every shelf title fits the rule stated on the page (Luna and the Lullaby Light, The Littlest Lamb Who
+Couldn't Sleep, Officer Owl and the Missing Moon, Flash the Firefly & The Darkest Night and so on). No problem found;
+no change.
+
+### 9.4 Picture books for kindergarten (/picture-books-for-kindergarten/)
+
+Main keyword "picture books for kindergarteners" (22.2K): title, H1, first paragraph; URL keeps the approved slug.
+Content: what five and six year olds can follow, Reading Rockets' mix of picture books, the Ohio State "1.4 million more
+words" estimate, how to read aloud (four tips from Reading Rockets, CDC, NAEYC), the 18 children's books with an animal
+in the title, why animal stories work, friendship and family titles, 5 sources, 4 FAQs. Design treatments: read-aloud
+tip grid beside a collage, animal shelf.
+
+Checked that every book named in the writing is a real title in data/books.json (The Shark Who Needed Glasses, The
+Library Lion Who Forgot How to Roar, Kofi and Kwame: Brothers Through Thick and Thin, The Butterfly Sisters, The New
+Little Sister): all found. No problem found; no change.
+
+### 9.5 Nature books for kids (/nature-books-for-kids/)
+
+Main keyword "childrens books about nature" (1K): title, H1, first paragraph; URL keeps the approved slug. Content:
+NAEYC on young children as scientists, all 34 nature books, three kinds on the shelf (life cycle books, nature stories
+with a trait in the title, Spanish titles), Reading Rockets on kinds of science books, AAP on outdoor play, three
+outdoor tips, Genesis 1:1 (KJV), 4 sources, 4 FAQs. Design treatments: three-kind list, tip grid, verse box.
+
+Problem found and fixed: the hero line ("Thirty-four nature and science books") and main button ("See all 34 nature
+books") were typed by hand; they now come from the data (still 34), so they cannot drift when a book is added.
+(The same hand-typed count "Sixty-five of his books are Christian titles" was on /about/; fixed there too, now 67.)
+
+### 9.6 Books about kindness (/childrens-books-about-kindness/)
+
+Main keyword "childrens books on kindness" (2.4K): title, H1, first paragraph, URL. Content: Making Caring Common
+(Harvard) on building empathy with stories, CASEL on social and emotional learning, the 9 books whose titles name
+kindness, sharing, love or a feeling, four questions to ask while reading (ZERO TO THREE), books about feelings,
+sharing, kindness and faith with Ephesians 4:32 and Matthew 7:12 (KJV), 4 sources, 4 FAQs. Design treatments: question
+cards, two verse boxes, collages.
+
+Read in full; every shelf title fits the stated rule. No problem found; no change.
+
+### 9.7 Story books by age (/story-books-by-age/)
+
+Main keyword "story books for 3 year olds" (140): title, H1, first paragraph, URL by the approved slug. Content: how to
+choose for 3 year olds (CDC), an age-by-age guide from babies to teens (AAP, U.S. Department of Education), the titles
+that state an age, why to keep reading aloud (Reading Rockets, Scholastic's Kids & Family Reading Report, AAP), 6 to 8
+year olds, short books for 10 year olds, 6 sources, 4 FAQs. Design treatments: age ladder, shelf, collages.
+
+Problem found and fixed: the page lists only books that state an age and says the site never guesses one. The two new
+workbooks state "Ages 7 to 12" on their covers, so they belong here and were missing. Added both to the shelf (now 17),
+changed the shelf line to "Fourteen titles say Ages 3-5 (or Edades 3-5). The two 70 Names of God for Kids workbooks
+print Ages 7 to 12 on the cover. One names teens in its title.", and named them under "Short story books for 10 year
+olds" for children who like an activity with their reading.
+
+### 9.8 Coloring books for kids (/coloring-books-for-kids/)
+
+Main keyword "coloring books preschool" (6.6K), written as "coloring books for preschool kids": title, H1, first
+paragraph; URL by the approved slug. Content: AAP and ZERO TO THREE on fine motor skills, CDC milestones by age, the 9
+coloring and activity books (counted exactly: six coloring books, two word puzzle books, one counting book), choosing a
+book (theme, holidays, Bold & Brilliant, puzzles and the French counting title), coloring together, 6 sources, 4 FAQs.
+Design treatments: age ladder, choosing list.
+
+Problem found and fixed: Maurice's two newest kids' books end every name with a full coloring page, and this page did not
+say so. Added "Bible coloring pages in a workbook": ages 7 to 12, a coloring page from each name's Bible story (baby
+Moses, a deer at a stream), God and Jesus never drawn as a figure (from Maurice's own book page), linking to the
+Christian books page. The keyword "coloring pages jesus" stays unused: these books do not draw Jesus, and the site
+sells books, not printables (docs/keyword-plan.md).
+
+### 9.9 Books for teens (/books-for-teens/)
+
+Main keyword "books for teens": title, H1, first paragraph, URL. Content: Common Sense Media's 2019 survey numbers, the
+Nation's Report Card trend for 13 year olds, YALSA on books for young adults, the 9 teen books, what is on the shelf
+(Quiet Strength 1 to 5 with their stated themes, Daily Affirmations, big questions, Black history), three tips (with the
+2010 Dominican University summer reading study), Proverbs 3:5 (KJV), 4 sources, 4 FAQs.
+
+Problem found and fixed: "nine books" was typed by hand in the hero line, a FAQ and the shelf heading; all three now
+come from the data (still 9).
+
+### Prompt 9 checks after all nine pages
+
+| Check | Result |
+|---|---|
+| tools/check.py (titles, one H1, canonicals, descriptions, FAQ block + FAQPage JSON-LD, images, links, Amazon links, footer quote) | 14 pages, 0 errors, 0 warnings |
+| tools/check_kjv.py | 8 quotations, 0 mismatches |
+| tools/similarity.py (5-word shingles, all 36 topic-page pairs) | 0.00% to 1.54%, none over 15% |
+| tools/qa/seo_raw.py | 14 routes, 14 pass |
+| tools/qa/browser_qa.js, 14 pages at 1440 and 390 | 0 problems (H1, hero CTAs, Listen, EN/ES, links and anchors, jump links below the header, contrast, touch targets, sideways scroll, console) |
+| Dashes in the writing of every topic page | 0 |
+| Hand-typed book counts left anywhere in src/ | 0 (grep for spelled-out and numeric counts) |
+
+Report. Files changed: src/pages/christian-childrens-books.html, bible-story-books-for-kids.html,
+nature-books-for-kids.html, story-books-by-age.html, coloring-books-for-kids.html, books-for-teens.html, about.html;
+tools/qa/page_audit.py (new); dist/ (rebuilt). Failures or blockers: none. Not verified: the real covers' look (Amazon
+images blocked here). Remaining placeholders: the in-body photo spots (Prompt 15).
+
+---
+
+## Prompt 10: Service-areas overview
+
+Skipped on purpose, as the prompt allows: no service-areas overview route was approved. Kid Story Books has no service
+areas. The books are sold on Amazon and ship wherever Amazon ships, so there is no geographic coverage to explain and
+no city to list, and SERVICES.md approves no area pages. Nothing was invented.
+
+Report. Files inspected: SERVICES.md, INTAKE.md, site.json. Files changed: this log. Validation: route list confirmed
+(Prompt 3 matrix has no area route). Failures or blockers: none.
+
+---
+
+## Prompt 11: Individual service-area pages
+
+Skipped on purpose: there are no approved service-area pages (see Prompt 10), so there is no area to build. City pages
+for an Amazon book site would be thin pages with nothing local to say, which the playbook forbids.
+
+Report. Files changed: this log. Failures or blockers: none.
+
+---
+

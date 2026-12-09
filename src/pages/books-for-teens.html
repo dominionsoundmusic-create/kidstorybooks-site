@@ -4,7 +4,7 @@ title: "Books for Teens: Faith, Affirmations and Black History"
 description: "Books for teens by Maurice Johnson: the Quiet Strength books, daily affirmations, hard questions and Black history, with tips to keep teens reading."
 h1: "Books for Teens"
 crumb: "Books for teens"
-lead: "Teens read less for fun than younger kids do, but the right book at the right time still lands. Here are nine books for teens, from Quiet Strength and daily affirmations to big questions and Black history."
+lead: "Teens read less for fun than younger kids do, but the right book at the right time still lands. Here are {{ count('teens') }} books for teens, from Quiet Strength and daily affirmations to big questions and Black history."
 cta1: {label: "See the teen books", href: "#shelf"}
 cta2: {label: "Shop on Amazon", href: "https://www.amazon.com/author/dominionpublishing"}
 hero_books: [B0GTGGD52W, B0GPWDCC7Q, B0GPX33Z2C, B0GQ372KLK, B0GQ51LR6X, B0GSFFNK8L, B0GPL1SRTX, B0GNK7HTS6]
@@ -19,7 +19,7 @@ faqs:
   - q: "What are good books for teens who do not like to read?"
     a: "Short books on a subject they already care about. A book of daily affirmations or a book built around one big question can feel less like homework than a long novel."
   - q: "Are any of the books for teens about faith?"
-    a: "Maurice Johnson is a Christian author, and Quiet Strength (Volume 1): God Made My Mind names God in its title. All nine books are on his teen shelf; check each book's Amazon page for details before you buy."
+    a: "Maurice Johnson is a Christian author, and Quiet Strength (Volume 1): God Made My Mind names God in its title. All {{ count('teens') }} books are on his teen shelf; check each book's Amazon page for details before you buy."
   - q: "Is there a Black history book for teens?"
     a: "Yes: Celebrating Black History: Heroes and Innovators."
   - q: "How can I get my teen reading again?"
@@ -41,7 +41,7 @@ faqs:
 
 <section class="band band--sky" id="shelf">
 <div class="rail">
-<div class="sect-head"><h2>All nine books for teens</h2><p>Faith, identity, hard questions and history.</p></div>
+<div class="sect-head"><h2>All {{ count('teens') }} books for teens</h2><p>Faith, identity, hard questions and history.</p></div>
 {{ m.grid(page.shelf_books) }}
 </div>
 </section>
