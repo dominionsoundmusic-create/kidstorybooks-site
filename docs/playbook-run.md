@@ -825,3 +825,47 @@ Artistly photos.
 
 ---
 
+## Prompt 16: Server-rendered SEO
+
+Every route was read as raw HTML from dist/ with no JavaScript (tools/qa/seo_raw.py plus a JSON-LD reader), never from
+the browser tab.
+
+| Route | Title (chars) | Description (chars) | Canonical / og:url | JSON-LD (one block) | Book ItemList | og:image | Result |
+|---|---|---|---|---|---|---|---|
+| / | 53 | 153 | https://kidstorybooks.com/ | Organization, WebSite, WebPage, ItemList, FAQPage | 12 | cover B0H4SNH1SY | PASS |
+| /books/ | 53 | 146 | /books/ | Organization, CollectionPage, BreadcrumbList, FAQPage | (all 222 in the page) | cover | PASS |
+| /christian-childrens-books/ | 63 | 159 | own URL | Organization, WebPage, BreadcrumbList, ItemList, FAQPage | 67 | Book 1 workbook cover | PASS |
+| /bible-story-books-for-kids/ | 58 | 150 | own URL | same set | 9 | cover | PASS |
+| /bedtime-stories-for-kids/ | 57 | 149 | own URL | same set | 9 | cover | PASS |
+| /picture-books-for-kindergarten/ | 57 | 150 | own URL | same set | 18 | cover | PASS |
+| /nature-books-for-kids/ | 59 | 152 | own URL | same set | 34 | cover | PASS |
+| /childrens-books-about-kindness/ | 50 | 147 | own URL | same set | 9 | cover | PASS |
+| /story-books-by-age/ | 51 | 143 | own URL | same set | 17 | cover | PASS |
+| /coloring-books-for-kids/ | 58 | 158 | own URL | same set | 9 | cover | PASS |
+| /books-for-teens/ | 54 | 148 | own URL | same set | 9 | cover | PASS |
+| /about/ | 58 | 149 | own URL | Organization, AboutPage, BreadcrumbList, FAQPage | none | cover | PASS |
+| /privacy-policy/ | 32 | 144 | own URL | Organization, WebPage, BreadcrumbList | none | apple-touch-icon.png | PASS |
+| /thank-you/ | 37 | 117 | none (noindex) | Organization, WebPage, BreadcrumbList | none | apple-touch-icon.png | PASS (noindex, not in sitemap) |
+| /404.html | 32 | 145 | none (noindex) | Organization | none | apple-touch-icon.png | PASS (noindex, not in sitemap) |
+
+All 15: a unique title and description, exactly one H1, og:title, og:description, og:type, og:url, og:image (absolute
+https), twitter:card, one JSON-LD block that parses, no duplicate @id, no duplicate FAQPage, no telephone, address,
+rating or review in the structured data. The Organization block names Kid Story Books, its founder Maurice Johnson, its
+parent Dominion Digital Group and its sameAs profiles (Facebook, Instagram, TikTok, Amazon author page). Book items are
+Book with author Maurice Johnson, publisher Dominion Publishing, the Amazon URL and cover.
+
+Sitemap and robots: sitemap.xml lists the 13 indexable routes (no 404, no thank-you); robots.txt allows all and names
+https://kidstorybooks.com/sitemap.xml. Changed: the sitemap's lastmod was still the Nov 12 build date for every page; it
+is now Dec 9 2026 (BUILD_DATE in build.py), since this run changed every page.
+
+HTTP: unknown paths return 404 with the noindex 404 page (local server here; on Netlify the 404.html at the publish root
+does the same); /privacy-policy.html and the retired /blog/* URLs 301 by _redirects (live check: /privacy-policy.html
+returns 301 today). Internal links all use the canonical trailing-slash form (browser_qa.js checks every link on every
+page: 0 problems).
+
+Report. Files changed: build.py (BUILD_DATE), dist/sitemap.xml. Validation: seo_raw.py 15 routes, 15 pass; JSON-LD
+reader output above; check.py 0 errors. Failures or blockers: none. Not verified: Google's own reading of the new
+pages (after the push: resubmit sitemap.xml in Search Console).
+
+---
+

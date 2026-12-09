@@ -29,7 +29,7 @@ STATIC = SRC / "static"
 IMAGES = STATIC / "images"
 WEBP_DIR = IMAGES / "w"
 FM_RE = re.compile(r"\A---\n(.*?)\n---\n", re.S)
-BUILD_DATE = "2026-11-12"
+BUILD_DATE = "2026-12-09"
 WEBP_WIDTHS = (480, 800, 1200, 1600, 1920)
 
 
