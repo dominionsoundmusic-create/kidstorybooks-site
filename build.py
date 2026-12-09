@@ -160,7 +160,7 @@ class Builder:
 
     # ---- images -------------------------------------------------------
     @pass_context
-    def photo(self, ctx, file, alt, desc, asins, size="1200x800"):
+    def photo(self, ctx, file, alt, desc, asins, size="1200x800", fit="cover"):
         """An in-body photo. Until the file exists, a cover collage stands in (never a broken image)."""
         page = ctx.get("page", {})
         w, h = (int(x) for x in size.split("x"))
@@ -172,7 +172,7 @@ class Builder:
             if srcset:
                 tag = (f'<picture><source type="image/webp" srcset="{srcset}" '
                        f'sizes="(max-width: 800px) 100vw, 50vw">{tag}</picture>')
-            return Markup(f'<figure class="photo">{tag}</figure>')
+            return Markup(f'<figure class="photo photo--{fit}">{tag}</figure>')
         entry = self.missing_images.setdefault(file, {"file": file, "size": size, "alt": alt,
                                                       "desc": desc, "pages": []})
         if page.get("url") not in entry["pages"]:

@@ -758,3 +758,70 @@ browser_qa.js and functional.js link checks. Failures or blockers: none. Remaini
 
 ---
 
+## Prompt 15: Media
+
+Files inspected: every image and collage call in src/pages/, build.py (`photo`, WebP maker), macros (covers, hero and
+in-body collages), docs/image-list.md (10 photos waiting at the start), src/static/images/; Maurice's photo libraries on
+his other sites (70namesofgod-site branches `dominionbookco-live` (dominionbookco.com) and `build`
+(70namesofgod.com)), looked at as a contact sheet.
+
+Route-by-route inventory after this prompt:
+
+| Route | Hero | In-body images |
+|---|---|---|
+| / | 12 real covers (eager, first preloaded) | photos: children's picture books (Christian card), baby Moses coloring page (Bible card), sheep on green hills (Nature card), both 70 Names for Kids covers; collage stand-in on the Bedtime card (photo waiting); cover collage; 12 featured covers |
+| /books/ | 8 covers | 222 book covers |
+| /christian-childrens-books/ | 8 covers | photo: leather reading chair and lamp by tall bookshelves; prayer and thankfulness cover collage; 67 covers |
+| /bible-story-books-for-kids/ | 8 covers | photo: baby Moses coloring page from 70 Names of God for Kids; Bible story cover collage; 9 covers |
+| /bedtime-stories-for-kids/ | 8 covers | collage stand-in (photo waiting); nighttime cover collage; 9 covers |
+| /picture-books-for-kindergarten/ | 8 covers | photo: picture books in a sunny kindergarten classroom; story cover collage; 18 covers |
+| /nature-books-for-kids/ | 8 covers | photo: golden wheat field; life cycle cover collage; 34 covers |
+| /childrens-books-about-kindness/ | 8 covers | two cover collages; 9 covers |
+| /story-books-by-age/ | 8 covers | two cover collages; 17 covers |
+| /coloring-books-for-kids/ | 8 covers | photo: deer at a stream coloring page from 70 Names of God for Kids; cover collage; 9 covers |
+| /books-for-teens/ | 8 covers | two cover collages; 9 covers |
+| /about/ | 8 covers | two cover collages |
+| /privacy-policy/, /thank-you/, /404.html | sky title band (no image needed) | none |
+| Logo and favicon | favicon.svg book mark in header (eager) and footer; apple-touch-icon.png | |
+| Video | None exists for this brand; none added | |
+
+Photos already on Maurice's sites used first (his Sep 24 and Oct 13 rules), 8 of the 10 waiting spots filled, 6 files
+copied in: childrens-picture-books.jpg, warm-library-bookshelves.jpg, green-hills-sheep.jpg and golden-wheat-field.jpg
+(from dominionbookco.com), kids-coloring-page-baby-moses.jpg and kids-coloring-page-deer-stream.jpg (from
+70namesofgod.com; real coloring pages from his own kids' workbooks). One photo fills spots on different pages, never
+twice on one page (picture books: home and kindergarten; baby Moses: home and Bible stories). Each got new alt text that
+says what the picture really shows (the old alt texts described the planned Artistly scenes). Candidates looked at and
+not used: open Bible on a wooden table (an adult Bible scene), the twilight desert and lake sunrise (not children's
+scenes), a writing desk, and two files on dominionbookco.com that turned out to be the same dark placeholder image.
+
+Display: lone photos are capped at 560 px tall with object-fit cover (Maurice's rule); the two coloring pages are tall,
+so they show whole (object-fit contain, white with a light border) instead of being cropped; card photos are cut to 3:2
+so the four shelf cards stay even. Every local photo ships as WebP at 480/800/1200/1600/1920 wide (or its own width when
+smaller) with the JPEG as fallback, with width, height, alt, loading="lazy" and decoding="async"; nothing above the fold
+is lazy. No hotlinked photos: covers come from Amazon's own cover server for Maurice's own books, as the brief requires.
+
+Alt text sweep: every collage's alt text was compared with the real titles of the covers inside it. Four were wrong
+and were rewritten to name the covers: About ("A writer's desk with children's book drafts and colored pencils"), Books
+for teens ("A sunny window seat with a stack of books for teens and headphones"), Story books by age ("A family bookshelf
+sorted from board books to chapter books") and the Christian page's "six Christian titles about prayer and
+thankfulness" (two of the six are not prayer or thankfulness titles).
+
+Still waiting for Artistly (2, both bedtime, because nothing Maurice has fits a child's bedtime scene); until then each
+spot shows a collage of real bedtime covers, never a broken image. Prompts in docs/image-list.md:
+1. bedtime-stories-for-kids-reading-nook.jpg, 1200x800, /bedtime-stories-for-kids/
+2. bedtime-stories-night-light.jpg, 1200x800, home page Bedtime card
+
+The hero: the playbook wants a 1920x1080 photo behind each service hero; this site's approved brief uses real covers.
+Kept (Prompt 3). Reduced motion: no video or animation beyond small hover lifts, which `prefers-reduced-motion` turns
+off.
+
+Report. Files changed: build.py (`fit` option for photos), src/templates/site.css, 6 photos and their WebP copies in
+src/static/images/, src/pages/index.html, christian-childrens-books.html, bible-story-books-for-kids.html,
+picture-books-for-kindergarten.html, nature-books-for-kids.html, coloring-books-for-kids.html, about.html,
+books-for-teens.html, story-books-by-age.html, docs/image-list.md (regenerated: 2 photos), dist/ (rebuilt). Validation:
+screenshots of the home shelf cards and the coloring page at 1440 looked at; check.py 0 errors (every image has width,
+height and alt); browser_qa.js 15 pages at 1440 and 390, 0 problems (no broken images, no lazy hero). Not complete: 2
+Artistly photos.
+
+---
+
