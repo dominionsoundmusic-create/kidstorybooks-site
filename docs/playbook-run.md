@@ -1046,3 +1046,12 @@ Readiness: ready to push. All required checks passed; the items above are listed
 
 Nothing was pushed or deployed during this run. Everything is committed on the local branch `playbook-run`, waiting for
 Maurice to say push.
+
+## After the run (Dec 9 2026)
+
+- 1:28 PM: Maurice said "push". `playbook-run` was pushed to GitHub and `main` moved to it in one push (c87ceff to 58a3b1d).
+  Checked live: the home page served at kidstorybooks.com matches dist/index.html byte for byte; /books/,
+  /christian-childrens-books/, /thank-you/, js/listen.js, a new WebP photo and sitemap.xml all return 200.
+- 1:56 PM: Maurice asked for the sign-up form to be turned on. Netlify form detection enabled on jazzy-kitsune-d2d250
+  (connector reads "forms: enabled"). Netlify only registers forms during a deploy, so with his okay this note was
+  pushed to `main` to trigger one deploy (no page changes; the repo-linked build, never a drag-and-drop).
