@@ -18,6 +18,7 @@
 {% else %}
 <section class="title-band"><div class="rail"><h1>{{ page.h1 }}</h1>{% if page.lead is defined %}<p class="hero__lead">{{ page.lead }}</p>{% endif %}</div></section>
 {% endif %}
+{% if not page.no_listen | default(false) %}{% include "partials/listen.html" %}{% endif %}
 {% if page.breadcrumbs %}
 <nav class="crumbs rail" aria-label="Breadcrumb"><ol>
 {% for c in page.breadcrumbs %}<li>{% if not loop.last %}<a href="{{ c.href }}">{{ c.label }}</a>{% else %}<span aria-current="page">{{ c.label }}</span>{% endif %}</li>{% endfor %}

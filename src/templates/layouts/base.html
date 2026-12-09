@@ -41,6 +41,7 @@
 </main>
 {% include "partials/footer.html" %}
 <script src="/js/site.js" defer></script>
+<script>(function(){var b=document.querySelector("[data-listen-play]");if(!b)return;b.addEventListener("click",function f(){b.removeEventListener("click",f);var s=document.createElement("script");s.src="/js/listen.js";document.body.appendChild(s);});})();</script>
 {% if site.analytics.ga4_id %}
 <script>(function(){var done=false;function go(){if(done)return;done=true;var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id={{ site.analytics.ga4_id }}';document.head.appendChild(s);window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments);};gtag('js',new Date());gtag('config','{{ site.analytics.ga4_id }}');}['scroll','pointerdown','keydown','touchstart'].forEach(function(e){addEventListener(e,go,{once:true,passive:true});});setTimeout(go,6000);})();</script>
 {% endif %}

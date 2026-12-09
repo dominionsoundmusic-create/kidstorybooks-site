@@ -317,3 +317,52 @@ new.
 
 ---
 
+## Prompt 6: Navigation, header, footer and routes
+
+Files inspected: src/data/site.json (`nav`, `topics`, `social`), src/templates/partials/header.html, footer.html,
+layouts/base.html and page.html, src/static/js/site.js, the dominionteeco.com Listen button (js/listen.js and its
+markup).
+
+Navigation as configured (all from site.json `nav`, one source for desktop and mobile): All Books, Christian, Bible
+Stories, Bedtime, More Topics (submenu: Picture books for kindergarten, Nature books, Books about kindness, Story books
+by age, Coloring books, Books for teens), About. Only approved pages are linked; there is no services or areas overview
+beyond /books/, and none is invented. Logo links to `/`. The footer has three compact columns (labels are small yellow
+`p.footer__h` text, not headings): brand blurb with social icons and the Facebook message line; Books (All 222 books,
+Amazon author page, Dominion Book Co, About, Privacy policy); Topics (all 9 topic pages from `topics`). No phone or
+email links exist (none confirmed). No back-to-top button.
+
+Changes:
+- Listen to this page (Maurice's standing rule; missing on all 14 pages): new partial
+  src/templates/partials/listen.html placed by the page layout right under the hero or title band on every page
+  except 404 (front matter `no_listen: true`); new src/static/js/listen.js, the same script as dominionteeco.com with
+  its reading list fitted to this site (reads the H1, the line under it, the page's own headings, paragraphs, lists and
+  FAQs; skips the menu, book cards, covers, topic cards, sources list, form and footer). A 1-line loader in base.html
+  fetches the script only on the first tap, so it adds nothing to page load.
+- EN/ES button: already in the header on every page (navy and white pill, Google Translate loaded only after ES is
+  chosen). Kept as is.
+- Footer: added "More books by Maurice Johnson at Dominion Book Co" (https://dominionbookco.com/, new tab).
+- Jump links on phones and tablets now land below the two-row header (the scroll-padding change from Prompt 5).
+
+Tests (headless Chrome against dist/, tools/qa/browser_qa.js and the new tools/qa/p6_header.js):
+
+| Test | Result |
+|---|---|
+| browser_qa.js, all 14 pages at 1440 and 390 | 0 problems (baseline had 36: 28 missing Listen, 8+1 jump links under the header) |
+| Listen button reads the page | Home 37 sentences starting with the H1 then the hero line; Bible stories 62; /books/ 20; About 47. No book card titles read (the one title on the Bible page that matched is spoken because the page's own paragraph names it). Speech engine stubbed in the test browser, so real audio is not verified |
+| Desktop "More Topics" submenu | Opens with Enter (aria-expanded true, menu visible), Tab moves into it ("Picture books for kindergarten"), Escape closes it and returns focus to the toggle; mouse hover opens it |
+| Mobile menu at 390 | Opens (aria-expanded true), submenu opens, a link navigates and the new page starts at the top (browser_qa.js) |
+| Logo | From a page scrolled 900 px down, goes to / and starts at scrollY 0 |
+| Footer links | All 9 topic links, /books/, /about/, /privacy-policy/ and the logo return 200; Facebook, Instagram, TikTok, Amazon author page and Dominion Book Co open in a new tab with rel noopener |
+| Direct load of a nested route | /nature-books-for-kids/ returns 200 with its H1, at the top |
+| Skip link | First Tab on the home page lands on "Skip to content" (browser_qa.js) |
+| Empty, # or duplicate links | None on any page |
+
+Report. Files changed: src/templates/partials/listen.html (new), src/static/js/listen.js (new),
+src/templates/layouts/base.html, layouts/page.html, partials/footer.html, src/pages/404.html, tools/qa/p6_header.js
+(new), dist/ (rebuilt). Work completed: as above. Validation performed: the tests in the table. Failures or blockers:
+none. Not verified: real speech audio (needs a device), the Spanish translation itself (Google's script is not
+reachable from the test browser), outside destinations' content. Remaining placeholders or missing information:
+Pinterest URL.
+
+---
+
