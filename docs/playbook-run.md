@@ -982,3 +982,67 @@ form delivery, real speech audio, the Spanish translation, GA reports, live soci
 
 ---
 
+## Prompt 20: Final QA and handoff
+
+Final checks, run on the finished `playbook-run` branch after every change:
+
+| Check | Result |
+|---|---|
+| Production build (`python3 build.py`) | 15 pages built; rebuilding leaves dist/ unchanged (what is committed is what the source makes) |
+| Typecheck, lint, unit tests | None exist in this project. Both scripts in dist/js parse in Node |
+| tools/check.py (titles, H1, canonicals, descriptions, FAQ + JSON-LD, images, links, Amazon links, social, EN/ES, footer quote, marker, banned words, dashes, every ASIN on /books/) | 15 pages, 0 errors, 0 warnings |
+| Raw HTML SEO (seo_raw.py) | 15 of 15 pass; sitemap 13 URLs; robots.txt names it |
+| Hydration | Not applicable: no client framework. The two small scripts only add the menu, EN/ES, the catalogue filters and Listen; the site works with JavaScript off (functional.js) |
+| Browser (browser_qa.js, 15 pages x 2560, 1920, 1440, 1024, 768, 430, 390) | 105 page loads, 0 problems, 0 console errors |
+| Layout (shots.js) | 0 problems: no overflow, no gap over 80 px at 1440, logo and H1 on the left rail |
+| Keyboard (p18_keys.js) | Every Tab stop shows a focus ring |
+| Functional (functional.js; p6_header.js; p13_form.js) | 21 of 21; all pass; 0 failed |
+| Scripture (check_kjv.py) | 8 KJV quotations, 0 mismatches |
+| Duplication (similarity.py) | 36 topic-page pairs, 0.00% to 1.54% |
+| Contrast (contrast.py) | Every text pair passes AA |
+| Old-client text, placeholders | None (Prompt 17); 2 photo spots wait for Artistly |
+| Unknown paths | 404 status with the noindex 404 page |
+
+Destination: the site goes to Netlify, not GoHighLevel AI Studio. Nothing was pushed or deployed during this run.
+
+Exact files changed compared with `main` (131 files): src/data/site.json, data/books.json, INTAKE.md, build.py,
+.gitignore; src/pages/ index, books, christian-childrens-books, bible-story-books-for-kids, picture-books-for-
+kindergarten, nature-books-for-kids, coloring-books-for-kids, story-books-by-age, books-for-teens, about, privacy-
+policy, 404 (changed) and thank-you (new); src/templates/ layouts/base.html, layouts/page.html, macros.html,
+partials/footer.html, site.css (changed), partials/listen.html and partials/book-news.html (new); src/static/js/
+listen.js (new); 8 photos in src/static/images/ with their WebP copies (new); the rebuilt dist/ (15 pages, the same new
+photos and listen.js, sitemap.xml); tools/check.py, contrast.py, functional.js (changed) and tools/qa/ (7 new check
+scripts); docs/image-list.md, docs/screenshots (home, books, bedtime), and this log.
+
+Route inventory and final status (raw HTML, browser at 7 widths, links, forms, media):
+
+| Route | Status |
+|---|---|
+| / | PASS |
+| /books/ | PASS |
+| /christian-childrens-books/, /bible-story-books-for-kids/, /picture-books-for-kindergarten/, /nature-books-for-kids/, /childrens-books-about-kindness/, /story-books-by-age/, /coloring-books-for-kids/, /books-for-teens/ | PASS |
+| /bedtime-stories-for-kids/ | PASS (one photo spot shows a cover collage until its Artistly picture exists) |
+| /about/, /privacy-policy/ | PASS |
+| /thank-you/ (noindex) | PASS |
+| /404.html (noindex) | PASS |
+
+Not verified for any route: the real Amazon covers on screen, real Listen audio, the Spanish translation itself, live
+form delivery, GA reports, live social destinations.
+
+What changed for visitors, in short: Listen to this page on every page; the two 70 Names of God for Kids workbooks on
+the site (home spotlight, Christian shelf, Bible stories, story books by age, coloring books, About, /books/); a "tell me
+when the next book comes out" sign-up on every page with a thank-you page; 8 of Maurice's own photos in place of cover
+stand-ins; a link to Dominion Book Co; /books/ now links every topic page; all book counts read 222 and stay right on
+their own; corrected picture descriptions; the Stop button and phone spacing fixes.
+
+Still open for Maurice (none blocks the push):
+1. Netlify form detection is off for this project, so the new sign-up form will not collect entries until it is turned
+   on (Netlify, project jazzy-kitsune-d2d250, Forms). Chrome can do it after the push with his okay.
+2. Two bedtime pictures to make in Artistly (prompts in docs/image-list.md).
+3. Pinterest address for Kid Story Books, if he wants the icon.
+4. The custom storybook offer on the Facebook page: still left off the site until he says what it is.
+
+Readiness: ready to push. All required checks passed; the items above are listed as not verified, not as passed.
+
+Nothing was pushed or deployed during this run. Everything is committed on the local branch `playbook-run`, waiting for
+Maurice to say push.
