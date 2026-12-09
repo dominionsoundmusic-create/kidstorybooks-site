@@ -948,3 +948,37 @@ Report. Files changed: src/templates/site.css, src/pages/index.html, tools/qa/p1
 
 ---
 
+## Prompt 19: Functional and integration QA
+
+Run after the Prompt 18 fixes, against the final dist/:
+
+| Area | How tested | Result |
+|---|---|---|
+| Header and mobile navigation | functional.js, p6_header.js, browser_qa.js at 7 widths | Desktop submenu by click, hover, Enter and Escape; phone menu hidden until tapped, opens, links navigate and start at the top: pass |
+| Footer links | p6_header.js | 13 internal links 200; 5 outside links new tab + noopener: pass |
+| Logo link | functional.js, p6_header.js | Goes to / at the top: pass |
+| Internal links, anchors, jump links | browser_qa.js on all 15 pages x 7 widths | 0 broken, 0 missing anchors, jump links land below the header: pass |
+| Hero CTAs | browser_qa.js | Two on every page that has a hero; "See the ... books" jumps to the shelf: pass |
+| Phone and email links | n/a | None exist (none confirmed) |
+| Social and profile links | functional.js | Every outside link opens in a new tab with rel noopener: pass. Destinations not opened (see Prompt 14) |
+| Book sign-up form | p13_form.js | Renders in raw HTML and on direct load, refresh, internal navigation, back/forward, 390 and 1440, JavaScript off; validation blocks empty and bad emails; a valid entry posts the right fields to /thank-you/ (caught locally): pass. Script initialization: none needed (plain HTML form). Lead delivery: NOT verified (Netlify form detection is off on this project; nothing was submitted to Netlify) |
+| /books/ catalogue | functional.js | First 48, Show more adds 48, Teens 9, Christian 48 of 67 then 67, search "noah", empty-search message, all 222 with JavaScript off: pass |
+| EN/ES | functional.js | ES sets the googtrans cookie and reloads pressed; EN clears it; Google Translate's script is requested only after ES: pass. The translation itself: not verified (Google is not reachable from here) |
+| Listen to this page | browser_qa.js, p6_header.js | Reads the page (stubbed speech engine), Pause and Stop work, Stop hidden until reading: pass. Real audio: not verified |
+| Google Analytics G-EKXVSCT3S2 | new browser check | No request in the first 1.5 s; after the first scroll gtag.js is requested with id=G-EKXVSCT3S2 and dataLayer holds js + config G-EKXVSCT3S2: pass. Reports in GA itself: not verified |
+| Cover fallback | functional.js | Blocked covers become title blocks, never broken images: pass |
+| FAQ | browser_qa.js | Visible headings and answers on 12 pages (no accordion to operate) |
+| Scroll restoration | p6_header.js, browser_qa.js | New pages open at the top (logo from 900 px down, phone menu link from 400 px down): pass |
+| Back and forward | browser_qa.js at 7 widths | pass |
+| Direct nested loads and refresh | p6_header.js, p13_form.js | 200 with H1 at the top: pass |
+| Invalid paths, 404 | browser_qa.js, functional.js | /this-page-does-not-exist/ returns 404 with the noindex 404 page and a way back: pass. No dynamic routes exist, so no invalid slugs beyond this |
+| Console and network | browser_qa.js on 105 page loads | 0 page errors, 0 console errors, 0 failed local requests |
+| Outside sources | WebFetch | One spot check this run: the AAP "Brush, Book, Bed" page confirms brush, book, bed. The rest were checked by the Nov 12 fact-check agents and are unchanged; further fetches would have needed Maurice to approve each site, so they were not made |
+
+Nothing was submitted to a live form and no message was sent.
+
+Report. Files changed: none (no reproducible failure found in this prompt). Failures or blockers: none. Not verified:
+form delivery, real speech audio, the Spanish translation, GA reports, live social destinations.
+
+---
+
