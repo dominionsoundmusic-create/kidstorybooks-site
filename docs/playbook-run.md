@@ -628,3 +628,41 @@ Report. Files changed: this log. Failures or blockers: none.
 
 ---
 
+## Prompt 12: About, FAQ and supporting pages
+
+Files inspected: src/pages/about.html, privacy-policy.html, 404.html (full text read for each); INTAKE.md; Maurice's
+notes.
+
+About (/about/): H1 "About Maurice Johnson, Children's Author", hero line, two CTAs (all books, Amazon author page),
+then who he is (Christian children's author in East Texas, Dominion Publishing, part of Dominion Digital Group), the
+catalogue at a glance (six shelves with live counts and one honest line each), why the site sends readers to Amazon,
+Matthew 19:14 (KJV), how to reach Kid Story Books (Facebook Message button), 4 FAQs, Amazon CTA. Only verified facts:
+no founding story, no credentials, no invented biography.
+- Fixed: "Sixty-five of his books are Christian titles" (typed by hand, now wrong) now comes from the data: "67 of his
+  books on this site are Christian titles".
+- Added one paragraph: his newest children's books are the two 70 Names of God for Kids workbooks (ages 7 to 12,
+  linked to the Christian books page), and Maurice also writes for grown-ups, from faith books to cookbooks, all shown
+  at Dominion Book Co (link, new tab). That is the cross-link Maurice approved for his book sites on Nov 24 2026.
+- Found for Prompt 15: the About page's cover collage carries the alt text "A writer's desk with children's book drafts
+  and colored pencils", which describes a photo that does not exist. All collage alt texts are checked in Prompt 15.
+
+Standalone FAQ page: none approved; every page carries its own FAQs instead. Not invented.
+
+Privacy policy (/privacy-policy/): Maurice's approved wording from Nov 12 (no sign-ups, GA4 described, Google
+Translate cookie, Amazon covers, Netlify logs, COPPA line, contact through Facebook). Not presented as legal advice.
+Its "no sign-up forms" lines become untrue once the book sign-up form is added, so the policy is updated in Prompt 13
+together with the form, along with a line about the Listen button. The policy link resolves from the footer on every
+page (200).
+
+404 (/404.html): noindex, one H1 "Oops, that page is not here", two buttons (all books, home page), topic links, no
+Listen bar. Book count comes from the data.
+
+Old-client information: none on any of the three pages (the site has only ever belonged to Kid Story Books).
+
+Report. Files changed: src/pages/about.html, dist/ (rebuilt). Validation performed: raw HTML of each page read;
+check.py 0 errors; KJV check 0 mismatches; seo_raw.py PASS for /about/, /privacy-policy/ and /404.html (noindex, not in
+the sitemap); every link on the three pages returned 200 or is an outside link opening in a new tab (browser_qa.js).
+Failures or blockers: none. Remaining: privacy wording for the form (Prompt 13); collage alt texts (Prompt 15).
+
+---
+
