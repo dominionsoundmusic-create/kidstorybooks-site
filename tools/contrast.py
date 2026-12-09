@@ -32,11 +32,17 @@ TEXT = [  # (foreground, background, where)
     ("navy", "cover-cookbooks", "cover fallback title"),
     ("navy", "cover-coloring", "cover fallback title"),
     ("navy", "cover-teens", "cover fallback title"),
+    ("white", "navy", "Listen button"),
+    ("navy", "yellow", "Listen button while reading"),
+    ("navy", "white", "Stop button, sign-up inputs and labels"),
+    ("muted", "white", "Listen status line, sign-up small print"),
+    ("navy", "yellow-soft", "Stop button hover"),
 ]
 NONTEXT = [
     ("navy", "white", "focus ring on white"), ("navy", "sky", "focus ring / icons on header"),
     ("navy", "yellow", "focus ring on yellow"), ("yellow", "navy", "focus ring in footer"),
     ("navy", "sky", "footer social icon glyph on sky circle"), ("sky", "navy", "footer social circle on navy"),
+    ("navy", "white", "sign-up input border on white box"), ("navy", "yellow", "sign-up box border on yellow band"),
 ]
 
 

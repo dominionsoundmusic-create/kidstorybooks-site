@@ -256,3 +256,64 @@ information: Pinterest URL; custom storybook terms.
 
 ---
 
+## Prompt 5: Brand system
+
+Files inspected: src/templates/site.css (251 lines: tokens, buttons, header, hero, covers, bands, cards, book grid,
+catalogue tools, FAQ, footer), src/static/favicon.svg, apple-touch-icon.png, src/static/images/dominion-logo.svg,
+tools/contrast.py.
+
+The brand already runs through one set of CSS custom properties in `:root`, and this prompt keeps it (no redesign):
+
+| Token | Value | Used for |
+|---|---|---|
+| --navy | #16213E | all text and headings, navy buttons, footer, focus ring |
+| --navy-2 | #22305A | navy button hover |
+| --yellow / --yellow-soft | #FFC93C / #FFF4D1 | home hero, yellow bands, Buy buttons; note boxes, ghost button hover |
+| --sky / --sky-soft | #3BA7E6 / #E3F3FC | header bar, title bands, sky bands; tip boxes, soft bands |
+| --coral | #FF6B5B | decorative only (FAQ rule, tip box edge, card hover border); never behind text |
+| --link | #0B5A8E | body links |
+| --muted | #3D4766 | secondary text (book category, card text) |
+| --line | #D5DDEA | card borders |
+| Font | Nunito, self-hosted variable woff2, preloaded | everything |
+| Logo | text "Kid Story Books" with the book mark (favicon.svg) in navy on the sky header and white on the navy footer | header, footer |
+
+Added through the same tokens for the parts this run adds:
+- Listen to this page: navy pill button with white text (yellow with navy text while reading), white Stop button with a
+  navy border, status line in --muted.
+- Next-book sign-up: white form box with a 2 px navy border on a yellow band (never white on white), white inputs
+  with navy borders and navy text, navy submit button, small print in --muted, honeypot field moved off screen.
+- Jump links: `scroll-padding-top` was 80 px at every width, but the header is 108 px tall on phones and tablets
+  (it wraps into two rows below 1181 px). Now 128 px below 1181 px, so "Jump to the books" lands below the header.
+
+Contrast (tools/contrast.py, extended with the new pairs, every pair the stylesheet uses):
+
+| Pair | Ratio | Result |
+|---|---|---|
+| navy on white | 15.89:1 | AA pass |
+| navy on yellow | 10.35:1 | AA pass |
+| navy on sky (header, title bands) | 5.95:1 | AA pass |
+| navy on sky-soft / yellow-soft | 14.0:1 / 14.47:1 | AA pass |
+| white on navy (buttons, footer, Listen) | 15.89:1 | AA pass |
+| yellow on navy (footer headings, quote) | 10.35:1 | AA pass |
+| link blue on white / sky-soft | 7.2:1 and up | AA pass |
+| muted on white (status line, small print) | 9.6:1 | AA pass |
+| focus ring navy on white / sky / yellow; yellow in footer | 5.95:1 to 15.89:1 | 3:1 pass |
+| Never used | white on yellow 1.54:1, white on sky 2.67:1, white on coral 2.80:1 | kept off the site |
+
+Hover and focus: every button has a hover color; `:focus-visible` gives a 3 px navy outline with a yellow halo on light
+backgrounds and a yellow outline in the navy footer. Light and dark sections both checked above.
+
+Logo, favicon and old colors: favicon.svg (yellow crown, blue and pink open book) is the Kid Story Books mark from the
+old site and stays. src/static/images/dominion-logo.svg is the old site's white-lettered logo; nothing links to it (it
+was made for a dark background). It is this client's own asset, not another client's, so it is kept and listed as
+unused in Prompt 17. No other client's colors or logos exist in the project.
+
+Missing brand items: none (no dark-background logo is needed; the footer uses the text logo).
+
+Report. Files changed: src/templates/site.css, tools/contrast.py, dist/ (rebuilt). Work completed: as above.
+Validation performed: tools/contrast.py exits 0 with every pair listed; the new rules render in Prompt 6 and Prompt 13,
+where they are checked in the browser. Failures or blockers: none. Remaining placeholders or missing information: none
+new.
+
+---
+
