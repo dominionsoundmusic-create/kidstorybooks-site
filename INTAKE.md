@@ -15,8 +15,9 @@ Anything marked UNKNOWN stays off the site. Never fill a gap with a guess.
 - Each book's cover image: https://images-na.ssl-images-amazon.com/images/P/ASIN.jpg
 
 ## The catalogue
-- data/books.json holds all 220 books: asin, title, category, price (paperback list price as shown on the old site).
-- Categories and counts: childrens 71, christian 65, nature 34, cookbooks 32, coloring 9, teens 9.
+- data/books.json holds all 222 books: asin, title, category, price (paperback list price as shown on the old site).
+- Categories and counts: childrens 71, christian 67, nature 34, cookbooks 32, coloring 9, teens 9.
+- Dec 9 2026: added the two 70 Names of God for Kids workbooks (B0HRS2LJ27 Book 1: Who God Is, Names 1 to 35; B0HRT5FS1M Book 2: What God Is to Me, Names 36 to 70), KJV workbooks with coloring pages, "ages 7 to 12" printed on the front covers, paperback $21.99, published Nov 15 2026. Source: 70namesofgod.com site data. Page counts on the site now come from data/books.json, never typed by hand.
 - Formats: mostly paperback. Some titles have no eBook or hardcover. Do not promise a format for a specific book.
 - What we know about each book is its TITLE, CATEGORY and PRICE. Plot details, age ranges, page counts and lessons are UNKNOWN unless the title itself says it. Never invent a story summary.
 

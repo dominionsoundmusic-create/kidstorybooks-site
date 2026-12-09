@@ -11,7 +11,8 @@
     "amazon_dp": "https://www.amazon.com/dp/",
     "cover_url": "https://images-na.ssl-images-amazon.com/images/P/",
     "theme_color": "#3BA7E6",
-    "handwritten": "dwdp:handwritten 2026-11-12"
+    "handwritten": "dwdp:handwritten 2026-11-12",
+    "dominion_book_co": "https://dominionbookco.com/"
   },
   "social": [
     {
@@ -167,5 +168,10 @@
       "label": "Books for teens",
       "blurb": "Quiet Strength, daily affirmations and Black history."
     }
-  ]
+  ],
+  "book_news": {
+    "form_name": "book-news",
+    "site_label": "Kid Story Books",
+    "thank_you": "/thank-you/"
+  }
 }

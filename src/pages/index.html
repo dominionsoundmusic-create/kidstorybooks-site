@@ -1,10 +1,10 @@
 ---
 type: home
 title: "Children's Books by Maurice Johnson | Kid Story Books"
-description: "Children's books by Maurice Johnson: Christian picture books, Bible stories, bedtime stories, nature books and more. Browse 220 titles and buy on Amazon."
+description: "Children's books by Maurice Johnson: Christian picture books, Bible stories, bedtime stories, nature books and more. Browse {{ total }} titles and buy on Amazon."
 h1: "Children's Books for Reading Together"
-lead: "Kid Story Books is home to 220 children's books by Maurice Johnson: Christian stories, Bible stories, bedtime stories, nature books, coloring books and more. Every book is sold on Amazon."
-cta1: {label: "Browse all 220 books", href: "/books/"}
+lead: "Kid Story Books is home to {{ total }} children's books by Maurice Johnson: Christian stories, Bible stories, bedtime stories, nature books, coloring books and more. Every book is sold on Amazon."
+cta1: {label: "Browse all {{ total }} books", href: "/books/"}
 cta2: {label: "Shop on Amazon", href: "https://www.amazon.com/author/dominionpublishing"}
 hero_books: [B0H4SNH1SY, B0FXRGGS7M, B0GTZK4KQ4, B0GKV1QTHT, B0GXDZ6TNW, B0FXRKJ5K3, B0G3TPMGWW, B0GY815SH7, B0FY3N357X, B0G4VRNPCX, B0GWWXB1QC, B0GXJ7DCK7]
 featured: [B0H1RXJJLL, B0GZPK1SBB, B0H2RVLFNK, B0GX6NKB8K, B0H4SNH1SY, B0FXTFMZX4, B0G2CTRB42, B0GKV1QTHT, B0GY8VFHB8, B0GD77WRVQ, B0G9SR81H3, B0FY5GW6BL]
@@ -14,7 +14,7 @@ faqs:
   - q: "Who writes the books on Kid Story Books?"
     a: "Maurice Johnson writes them, and Dominion Publishing publishes them. Dominion Publishing is part of Dominion Digital Group. Maurice is a Christian author based in East Texas."
   - q: "What kinds of children's books are there?"
-    a: "There are 220 books in six groups: 71 children's stories, 65 Christian books, 34 nature and science books, 32 cookbooks, 9 coloring and activity books and 9 books for teens."
+    a: "There are {{ total }} books in six groups: {{ count('childrens') }} children's stories, {{ count('christian') }} Christian books, {{ count('nature') }} nature and science books, {{ count('cookbooks') }} cookbooks, {{ count('coloring') }} coloring and activity books and {{ count('teens') }} books for teens."
   - q: "Are the books paperback or eBook?"
     a: "Most are paperback. Some titles also have other formats and some do not, so check the formats listed on each book's Amazon page before you buy."
   - q: "How do I find a children's book to read to my child tonight?"
@@ -47,7 +47,7 @@ faqs:
 
 <section class="band band--sky">
 <div class="rail">
-<div class="sect-head"><h2>Featured children's books</h2><p><a href="/books/">See all 220 books</a></p></div>
+<div class="sect-head"><h2>Featured children's books</h2><p><a href="/books/">See all {{ total }} books</a></p></div>
 {{ m.grid(page.shelf_books) }}
 </div>
 </section>

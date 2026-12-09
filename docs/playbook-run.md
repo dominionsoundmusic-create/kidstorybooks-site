@@ -204,3 +204,55 @@ above was run on the unchanged `main` build. Failures or blockers: the 36 baseli
 pre-existing). Remaining placeholders or missing information: as in Prompt 1.
 
 ---
+## Prompt 4: Business data
+
+Files inspected: src/data/site.json, data/books.json, INTAKE.md, build.py, every page and template that types a number
+of books.
+
+Central configuration after this prompt (everything shared lives in src/data/site.json and data/books.json; no value
+is scattered through pages):
+
+| Setting | Value | Source |
+|---|---|---|
+| Display name | Kid Story Books | INTAKE.md |
+| Legal / parent | Dominion Digital Group; publisher Dominion Publishing; author Maurice Johnson | INTAKE.md |
+| Category | Children's book author site (Organization in JSON-LD; no LocalBusiness, since there is no storefront) | INTAKE.md |
+| Phone, email, hours | Omitted (UNKNOWN). Template behavior: no phone or email link anywhere; the footer points to the Facebook page Message button | INTAKE.md |
+| Address | Not displayed; "East Texas" in copy, no address in JSON-LD | INTAKE.md |
+| Primary / secondary CTA | Buy on Amazon (amazon.com/dp/ASIN); browse all books / Amazon author page | INTAKE.md |
+| Domain | https://kidstorybooks.com | site.json `business.origin` |
+| Social | Facebook, Instagram, TikTok (bestkidstorybooks); Pinterest and YouTube omitted (unknown) | INTAKE.md |
+| Google Business Profile, map | None | n/a |
+| Analytics | GA4 G-EKXVSCT3S2 (site.json `analytics.ga4_id`), loaded after the first scroll, tap or key press, or 6 seconds | Maurice turned it on Nov 12 |
+| Form | New: `book_news` (form name `book-news`, site label "Kid Story Books", success page /thank-you/), used in Prompt 13 | Maurice's Dec 4 2026 decision for all his book sites |
+| Dominion Book Co | New: `business.dominion_book_co` = https://dominionbookco.com/, used in the footer in Prompt 6 | Maurice's Nov 24 2026 decision to cross-link his book sites |
+| Catalogue | data/books.json, now 222 books: the two 70 Names of God for Kids workbooks added at the top (category christian) | 70namesofgod.com site data |
+
+Changes:
+- data/books.json: added "70 Names of God for Kids, Book 1: Who God Is (Names 1 to 35)" (B0HRS2LJ27) and "70 Names of
+  God for Kids, Book 2: What God Is to Me (Names 36 to 70)" (B0HRT5FS1M), both christian, $21.99. Christian is now 67,
+  total 222. They appear automatically on /books/ (all books, Christian filter) and on /christian-childrens-books/ (its
+  shelf reads the whole christian category).
+- The number of books was typed by hand as "220" in 16 places (titles, descriptions, H1 of /books/, buttons, FAQs, the
+  footer, the 404 page) and the category counts in two FAQs and two headings. A wrong count would have shipped the
+  moment a book was added. build.py now renders `{{ total }}` and `{{ count('christian') }}` inside page front matter
+  as well as page bodies, and every one of those numbers now comes from data/books.json.
+- INTAKE.md: catalogue line updated (222 books, christian 67) with a dated note on where the two new books came from.
+- site.json: `business.dominion_book_co` and `book_news` added.
+
+Old-business identity check: the built pages were searched for other Dominion brand names (web design, tee, hard money,
+solar, sound), trade words (power washing, roofing, tree service, HVAC, pool), template names, "lorem", example.com and
+555 numbers: 0 hits. The shared contact elements (footer Facebook message line, social icons, Amazon author link) all
+render from site.json.
+
+Report. Files changed: data/books.json, src/data/site.json, build.py, INTAKE.md, src/pages/index.html, books.html,
+about.html, 404.html, christian-childrens-books.html, nature-books-for-kids.html, story-books-by-age.html,
+src/templates/macros.html, src/templates/partials/footer.html, dist/ (rebuilt). Work completed: as above. Validation
+performed: rebuilt; `grep -w 220` over dist/ finds nothing; the home FAQ now reads "222 books in six groups: 71
+children's stories, 67 Christian books, 34 ... 9 books for teens"; tools/check.py 14 pages 0 errors (it confirms every
+ASIN in data/books.json is on /books/, so both new books are there); B0HRS2LJ27 appears on /books/ and on
+/christian-childrens-books/; seo_raw.py 14 of 14 pass. Failures or blockers: none. Remaining placeholders or missing
+information: Pinterest URL; custom storybook terms.
+
+---
+

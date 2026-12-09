@@ -1,8 +1,8 @@
 ---
 type: books
-title: "Children's Books List: All 220 Kid Story Books Titles"
-description: "The full children's books list from Kid Story Books: all 220 titles by Maurice Johnson. Filter by category or search by title, then buy on Amazon."
-h1: "Children's Books List: All 220 Titles"
+title: "Children's Books List: All {{ total }} Kid Story Books Titles"
+description: "The full children's books list from Kid Story Books: all {{ total }} titles by Maurice Johnson. Filter by category or search by title, then buy on Amazon."
+h1: "Children's Books List: All {{ total }} Titles"
 crumb: "All books"
 lead: "Every book by Maurice Johnson in one children's books list. Filter by shelf or search by title, then tap Buy on Amazon."
 cta1: {label: "Search the list", href: "#book-search"}
@@ -12,7 +12,7 @@ hero_books: [B0H1RXJJLL, B0GKWBQL8Z, B0GY8VFHB8, B0GWHM9SZX, B0G2GV1T4J, B0GPWDC
 faq_title: "Questions about the book list"
 faqs:
   - q: "How many books are on the children's books list?"
-    a: "220 books: 71 children's stories, 65 Christian books, 34 nature and science books, 32 cookbooks, 9 coloring and activity books and 9 books for teens."
+    a: "{{ total }} books: {{ count('childrens') }} children's stories, {{ count('christian') }} Christian books, {{ count('nature') }} nature and science books, {{ count('cookbooks') }} cookbooks, {{ count('coloring') }} coloring and activity books and {{ count('teens') }} books for teens."
   - q: "Can I search for a book by title?"
     a: "Yes. Type any word from the title in the search box, such as Noah, bear, moon or lifecycle, and the list narrows as you type. You can also tap a shelf button to show one category."
   - q: "Where do I buy a book from the list?"

@@ -138,6 +138,7 @@ class Builder:
             webp_srcset=webp_srcset,
             inline_css=Markup(self.css),
             count=lambda key: sum(1 for b in self.books if b["category"] == key),
+            total=len(self.books),
         )
         self.env.filters["plain"] = strip_tags
         self.env.filters["tojson_ld"] = lambda v: Markup(
@@ -255,6 +256,16 @@ class Builder:
                 for f in page["faqs"]]})
         return {"@context": "https://schema.org", "@graph": graph}
 
+    def fm(self, value):
+        """Front matter may use {{ total }} and {{ count('christian') }} so book counts always match data/books.json."""
+        if isinstance(value, str):
+            return self.env.from_string(value).render() if "{{" in value else value
+        if isinstance(value, list):
+            return [self.fm(v) for v in value]
+        if isinstance(value, dict):
+            return {k: self.fm(v) for k, v in value.items()}
+        return value
+
     def render(self, page, index):
         sel = page.get("shelf")
         if isinstance(sel, dict):
@@ -275,6 +286,10 @@ class Builder:
             shutil.rmtree(self.out)
         shutil.copytree(STATIC, self.out)
         pages = self.load_pages()
+        for page in pages:
+            for k in list(page):
+                if k != "body":
+                    page[k] = self.fm(page[k])
         index = {p["url"]: p for p in pages}
         for page in pages:
             out_html = self.render(page, index)
