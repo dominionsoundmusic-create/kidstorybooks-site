@@ -295,8 +295,8 @@ Contrast (tools/contrast.py, extended with the new pairs, every pair the stylesh
 | navy on sky-soft / yellow-soft | 14.0:1 / 14.47:1 | AA pass |
 | white on navy (buttons, footer, Listen) | 15.89:1 | AA pass |
 | yellow on navy (footer headings, quote) | 10.35:1 | AA pass |
-| link blue on white / sky-soft | 7.2:1 and up | AA pass |
-| muted on white (status line, small print) | 9.6:1 | AA pass |
+| link blue on white / sky-soft | 7.32:1 / 6.45:1 | AA pass |
+| muted on white (status line, small print) | 9.16:1 | AA pass |
 | focus ring navy on white / sky / yellow; yellow in footer | 5.95:1 to 15.89:1 | 3:1 pass |
 | Never used | white on yellow 1.54:1, white on sky 2.67:1, white on coral 2.80:1 | kept off the site |
 
