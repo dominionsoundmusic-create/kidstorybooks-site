@@ -255,7 +255,8 @@ html:not(.js) .tools, html:not(.js) .more { display: none; }
 .listen__status { margin: 0; color: var(--muted); font-size: .95rem; }
 
 /* ---------- next-book sign-up (Netlify form book-news) ---------- */
-.book-news__grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 18px clamp(24px, 4vw, 56px); align-items: center; }
+.book-news__grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 18px clamp(24px, 4vw, 56px); align-items: start; }
+.band.book-news { padding: 32px 0; }
 @media (max-width: 860px) { .book-news__grid { grid-template-columns: 1fr; } }
 .book-news__text p { margin-bottom: 0; }
 .book-news__form { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); gap: 6px 14px; background: var(--white); border: 2px solid var(--navy); border-radius: var(--radius); padding: 16px 18px; }

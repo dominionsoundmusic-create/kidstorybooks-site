@@ -902,3 +902,49 @@ dist/. Failures or blockers: none.
 
 ---
 
+## Prompt 18: Responsive and accessibility QA
+
+Tested in a real browser (headless Chrome 1.63 through Playwright) against dist/, every page type: home, catalogue,
+topic pages, About, privacy, thank-you, 404.
+
+| Width | Pages | browser_qa.js result |
+|---|---|---|
+| 2560 (large desktop) | 15 | 0 problems |
+| 1920 | 15 | 0 problems |
+| 1440 (laptop) | 15 | 0 problems |
+| 1024 (tablet landscape) | 15 | 0 problems |
+| 768 (tablet) | 15 | 0 problems |
+| 430 (large phone) | 15 | 0 problems |
+| 390 (small phone) | 15 | 0 problems |
+
+browser_qa.js checks on each page at each width: no sideways scroll (overflow is never hidden to pass), one H1, two
+hero CTAs, heading levels in order, every image loaded with alt text, hero not lazy, text contrast against its real
+background (AA), touch targets at least 24 px, Listen button reads and Stop starts hidden, EN/ES present, no duplicate
+IDs, links and jump links (land below the sticky header), first Tab is the skip link, mobile menu opens and its links
+navigate to the top of the new page.
+
+tools/shots.js (spacing and rail): logo and H1 start on the same left rail at every width (79 px at 1440); no horizontal
+overflow at 1440, 1024, 768 or 390. Its "no empty vertical gap over 80 px at 1440" rule failed on 13 pages after Prompt
+13: a 98 px gap above the new sign-up band (the text was centered beside the taller form, adding space on top of both
+bands' padding). Fixed by aligning the text to the top of the form and giving that band 32 px padding; rerun: 0
+problems. Every page was screenshotted at 390, 768, 1024 and 1440 while checking; the home page, /books/ and the bedtime page at 390 and 1440 (and the home page at 1920) are kept as JPEGs in docs/screenshots/ (the full PNG set is not committed: it came to 169 MB).
+
+Looked at by eye (home at 390 and 1440, Bible stories at 1920, /books/ at 1440, the sign-up band at 390 and 1440,
+coloring page at 1440): one fix. On phones, the new "70 Names of God for Kids" section showed the two covers before its
+heading, because the reversed column order resets on small screens. The heading and text now come first on phones, with
+the covers beside them on desktop.
+
+Keyboard and accessibility (tools/qa/p18_keys.js, new): 60 Tab stops each on the home page at 1440 and 390, /books/ at
+1440 and the bedtime page at 390: every stop shows a 2 px or wider focus outline; the submenu opens with Enter and closes
+with Escape (Prompt 6); FAQs are plain headings and paragraphs (always open, nothing to operate); form fields have
+labels (Prompt 13). The `prefers-reduced-motion` rule is present and turns off transitions and the button hover lift.
+No video exists, so no video fallback to test. No pricing or comparison tables exist.
+
+Not verified: the real Amazon covers' crop on screen (blocked here; their colored stand-ins fit the same boxes, and the
+covers use object-fit cover inside fixed 2:3 boxes, so nothing can stretch), and a screen reader read-through.
+
+Report. Files changed: src/templates/site.css, src/pages/index.html, tools/qa/p18_keys.js (new), docs/screenshots/
+(updated), dist/ (rebuilt). Failures or blockers: none.
+
+---
+
