@@ -869,3 +869,36 @@ pages (after the push: resubmit sitemap.xml in Search Console).
 
 ---
 
+## Prompt 17: Remnant and placeholder sweep
+
+Searched src/ and the built dist/ (pages, JSON-LD, scripts, styles, static files), each hit read in context:
+
+| Search | Result |
+|---|---|
+| Other businesses and brands (other Dominion brands, Houston, Dallas, Orlando, Tampa, Phoenix, Tucson, Yuma, power washing, roofing, HVAC, the playbook test business) | 0 in any page. Two intended mentions: the home page link to 70namesofgod.com (the kids workbooks' own page) and a code comment in js/listen.js naming the sites that share the script (not shown to visitors) |
+| Old domains | None; the site has only ever been kidstorybooks.com |
+| Phone numbers, email addresses | 0 (none are confirmed, by design) |
+| Lorem, TODO, TBD, placeholder text, sample, demo, "[insert" | 0 (the only "placeholder" is the search box hint "Title word, like moon") |
+| Fake or duplicated reviews, testimonials, ratings, "5-star", "#1", "guarantee", "best-selling" | 0 (check.py banned list) |
+| Em and en dashes in visible copy | 0 outside the Duplantis credit |
+| Banned phrases (trusted partner, one-stop, look no further, unmatched, cutting-edge, elevate your, in today's world, delve, tapestry, embark) | 0 |
+| Empty or "#" hrefs | 0 |
+| Duplicate IDs | 0 on every page (browser_qa.js) |
+| Duplicate titles, descriptions, JSON-LD | 0 (seo_raw.py) |
+| Dead internal links, missing assets | 0 (check.py and browser_qa.js; every local request returned 200) |
+| Hand-typed book counts that can go stale | 0 (fixed in Prompts 4, 9 and 12) |
+| Wrong alt text on cover collages | 4 fixed in Prompt 15; 0 left |
+| Console errors and warnings | 0 page errors and 0 console errors on any page at any width tested |
+| Orphaned routes | None. All 13 indexable routes are linked from all 15 pages (menu or footer). /thank-you/ is reached only by the form, on purpose |
+| Routes missing from nav or sitemap by mistake | None (Prompt 3 matrix, Prompt 16 sitemap) |
+| Unused files | src/static/images/dominion-logo.svg (the old site's white-lettered Kid Story Books logo, Maurice's own asset; kept, not linked); fonts/NUNITO-LICENSE.txt (kept on purpose, the font's license); _redirects (used by Netlify) |
+
+Intentional placeholders: 2 bedtime photo spots showing cover collages until the Artistly pictures exist.
+Missing client inputs: Pinterest address; custom storybook offer terms; Netlify form detection for delivery.
+Nothing found prevents launch of the changes.
+
+Report. Files changed: none needed (all fixes landed in earlier prompts). Validation: the searches above over src/ and
+dist/. Failures or blockers: none.
+
+---
+
