@@ -1,0 +1,206 @@
+# Playbook 2.0 run log: kidstorybooks.com
+
+Run started Wednesday Dec 9 2026, about 12:35 PM Central, by Claude, on Maurice's instruction: "Start the full
+Playbook 2.0 run on kidstorybooks.com. Find the repo (it should be dominionsoundmusic-create/kidstorybooks-site) and
+which branch is live first, then work on a new branch called playbook-run. Run every prompt from 1 to 20 one at a time,
+with no shortcuts, and log a report for each prompt in docs/playbook-run.md, the same way as the dominionteeco.com log
+(repo dominion-tee-co, branch main, docs/playbook-run.md). Use photos I already have on my sites before asking for new
+Artistly pictures. Add the Listen to this page button and the EN/ES button if they are missing. Show me the changes
+before any push, and don't push until I say push."
+
+Live branch: `main`. Netlify project jazzy-kitsune-d2d250 (site id ca8bbab9-7099-46cb-9beb-78284d83e662), production
+deploy 6af5d15a of Nov 12 2026 14:47 UTC, built from `main` at commit c87ceff ("Turn on Google Analytics
+(G-EKXVSCT3S2) and update the privacy policy to say so"), served at https://kidstorybooks.com. Confirmed by downloading
+the live home, /books/, /about/ and /bible-story-books-for-kids/ pages and comparing them byte for byte with `dist/` on
+`main`: identical. The other branches are not live: `build` (same commit as `main`) and `ga4` (older).
+
+Where the work lives: branch `playbook-run`, made from `main` at c87ceff. Everything is committed locally on
+`playbook-run` and pushed once, when Maurice says push. Nothing goes to `main` until then.
+
+Why this run is needed: the Nov 12 2026 redesign applied the playbook's rules in one Claude Code session (its notes are
+in docs/fact-brief.md, docs/decisions.md and docs/qa.md), but it was not run prompt by prompt with a report after each
+prompt. Under Maurice's Nov 24 rule that does not count as a Playbook 2.0 build, so this is the full run.
+
+How the playbook maps onto this project: the playbook is written for GoHighLevel AI Studio on a TanStack Start SSR
+master. This site is a small static build: Jinja page templates in `src/pages/`, shared data in `src/data/site.json`
+and `data/books.json`, rendered by `build.py` into `dist/`, which is committed and is what Netlify publishes as is.
+Static files are the strongest form of "server rendered": everything a crawler sees is in the raw HTML. On this site
+the topic shelves take the place of services, and there are no service areas (the books are sold nationally through
+Amazon). Each prompt's intent is applied to the source files, the site is rebuilt, every "raw SSR HTML" check reads the
+built files, and every browser check runs headless Chrome (Playwright) against a local server serving `dist/`.
+
+## Operating Rules (in force for the whole run)
+Followed as written in the playbook's "Before Prompt 1: Operating Rules", read together with Maurice's saved standing
+rules and this repo's CLAUDE.md: INTAKE.md, data/books.json and Maurice's own decisions are the source of truth; no
+invented book summaries, age ranges, page counts, reviews, ratings, awards, sales numbers or testimonials; shared values
+stay in the central data files; all important content in the raw HTML; hero media and logo never lazy-loaded; one H1,
+a short supporting line and two CTAs in every hero; no eyebrow labels, arrow overlays or back-to-top buttons; no em
+dashes in visible copy (the Duplantis credit is the one exception); accessible contrast, keyboard use, focus states, alt
+text, reduced motion; no white on white; Scripture in the King James Version only, word for word; nothing published,
+deployed, pushed or submitted; nothing reported as passed unless it was actually tested. Every prompt below ends with
+the six-part report.
+
+---
+
+## Prompt 1: Client fact brief
+
+Files inspected: INTAKE.md, SERVICES.md, CLAUDE.md, README.md, data/books.json (220 books), src/data/site.json, every
+page in src/pages/ (14), the shared templates (base, page, header, footer, faq, macros), src/static/ (fonts, js,
+_redirects, favicons), the Nov 12 docs (fact-brief, decisions, qa, keyword-plan, image-list, fact-check,
+research-notes), docs/old-site/; Maurice's saved notes on Kid Story Books, the 70 Names of God for Kids workbooks,
+Dominion Book Co, the read-aloud button and the book sign-up form; the 70namesofgod-site repo (branches `main`,
+`build`, `dominionbookco-live`, `shirt-designs`) for his kids workbooks and his existing photos.
+
+Client fact brief (C = Confirmed, D = Missing but deferrable, X = Contradictory, B = Launch-blocking):
+
+| Item | Value | Status |
+|---|---|---|
+| Official name on the site | Kid Story Books | C |
+| Publisher, author, parent | Dominion Publishing; Maurice Johnson on every book; Dominion Digital Group (the legal entity) | C |
+| Category | Children's book author site. It shows the books and sends readers to Amazon. No cart, no checkout | C |
+| "Services" (shelves) | 9 topic pages plus the full catalogue /books/: Christian children's books, Bible story books, bedtime stories, picture books for kindergarten, nature books, books about kindness, story books by age, coloring books, books for teens | C (SERVICES.md; /kids-cookbooks/ was dropped Nov 12 because only one cookbook is a kids' book, decisions D-03) |
+| Catalogue | 220 books in data/books.json: childrens 71, christian 65, nature 34, cookbooks 32, coloring 9, teens 9 | C |
+| Books missing from the catalogue | Maurice's two newest children's books are not on the site: "70 Names of God for Kids, Book 1: Who God Is (Names 1 to 35)", Amazon B0HRS2LJ27, and "Book 2: What God Is to Me (Names 36 to 70)", B0HRT5FS1M (paperbacks published Nov 15 2026, KJV workbooks with coloring pages, ages 7 to 12 printed on the front cover). ASINs and titles read from 70namesofgod.com's own site data (repo 70namesofgod-site, `src/data/site.json`, `kids.book1_url` / `book2_url`) | X: the site says "220 books" and omits them. Resolved in Prompt 4 (added, count made automatic) |
+| What is known about each book | Title, category, list price. Summaries, ages, page counts, lessons are UNKNOWN unless the title (or, for the two workbooks, the cover) says it | C (limit) |
+| Formats and prices | Mostly paperback; prices change on Amazon, so none are shown (decisions D-05) | C |
+| Service areas | None. Books ship anywhere Amazon ships. No area pages | C |
+| Address | Big Sandy, Texas 75755. Not displayed; the site says "East Texas" only | C (do not display street or ZIP) |
+| Phone, email, hours | Phone UNKNOWN, email UNKNOWN, no hours. Contact is the Facebook page Message button | C (omitted by design) |
+| Calls to action | Primary: Buy on Amazon (each book's /dp/ page). Secondary: browse all books; Amazon author page amazon.com/author/dominionpublishing | C |
+| Brand | Sunny yellow #FFC93C, sky blue #3BA7E6, coral #FF6B5B (decorative only), dark navy #16213E text; Nunito self-hosted; text logo "Kid Story Books" with the book favicon mark | C |
+| Story and differentiators | Christian author in East Texas; 65 Christian titles; KJV Scripture only; Black-owned (Dominion Digital Group); real covers on every page | C |
+| Reviews, ratings, awards, sales | None exist. The old made-up testimonials were removed Nov 12 and must stay gone | C (must not appear) |
+| Social | Facebook facebook.com/bestkidstorybooks, Instagram @bestkidstorybooks, TikTok @bestkidstorybooks, all shown as icons in header and footer. Pinterest exists (URL unknown), YouTube unknown | C / D (Pinterest, YouTube) |
+| Google Business Profile | None (online author site) | C (not applicable) |
+| Integrations | GA4 G-EKXVSCT3S2, delayed load (turned on Nov 12 by Maurice); EN/ES Google Translate toggle in the header (present); no forms; no maps; no review widgets | C |
+| Read-aloud | "Listen to this page" button is Maurice's standing rule for every site; it is missing | B for Maurice's standard. Added in Prompt 6 |
+| Book news sign-up | Maurice's Dec 4 2026 idea: a "tell me when the next book comes out" sign-up (Netlify form `book-news`) on all his book websites, checked daily. It is on 70namesofgod.com and the other book sites but not here. Netlify form detection on this project reads "not enabled" | D. Added in Prompt 13; form detection must be turned on in Netlify for delivery (a Netlify setting, so it is left for Maurice's okay) |
+| Cross-links to his other book sites | Dominion Book Co (dominionbookco.com) lists every book Maurice has written and sends kids' picture books here; this site does not link back | D. Added in Prompt 6 (footer) |
+| Photos and video | No photos of its own: every hero is a collage of real book covers; ten in-body photo spots show cover collages while waiting for Artistly pictures (docs/image-list.md). Maurice already has suitable photos on his other sites (children's picture books, a library shelf, an open Bible, two kids' coloring pages from his 70 Names workbooks, the two workbook covers, nature photos). No video | D. Reused in Prompt 15 before any new Artistly prompt |
+| Domain and canonical | https://kidstorybooks.com/ with trailing-slash URLs | C |
+| Required pages | Home, /books/, 9 topic pages, /about/, /privacy-policy/, 404 (14 routes) | C |
+| Must not appear | Invented summaries, ages, reviews, ratings, awards, testimonials, sales counts; trademarked characters; the custom storybook offer (terms unknown); non-KJV Scripture quotations; fixed prices | C |
+| Footer quote | "I believe the unbelievable, I receive the impossible, because it's doable." — Jesse Duplantis, with the disclaimer line, exactly as INTAKE.md | C (present on every page) |
+
+Questions that genuinely require an answer (none blocks this run):
+1. Custom storybooks: the Facebook bio offers to "create a storybook for you to publish on Amazon". Price, process and
+   terms are unknown, so the site still says nothing about it. Deferrable (open since Nov 12).
+2. Pinterest link for Kid Story Books (the account exists, the address is unknown). Deferrable.
+3. Netlify form detection for this project, so the new book sign-up form can deliver. Needed only for delivery.
+
+Launch blockers: none for the run itself. The Listen button (Maurice's own standard) is added in Prompt 6.
+
+Ready for the architecture verification step.
+
+Report. Files inspected: listed above. Files changed: docs/playbook-run.md (started). Work completed: fact brief.
+Validation performed: the live site was compared with `main` byte for byte (4 pages); the Netlify project and its
+current deploy were read through the Netlify connector (branch `main`, commit c87ceff, forms "not enabled"); the book
+counts were counted from data/books.json; the two workbook ASINs were read from 70namesofgod.com's site data, and a
+search of data/books.json for "70", "Names" and both ASINs found nothing. Failures or blockers: none. Remaining
+placeholders or missing information: custom storybook terms, Pinterest URL, Netlify form detection.
+
+---
+
+## Prompt 2: Architecture verification
+
+Files inspected: build.py, netlify.toml, .gitignore, src/ (pages, templates, data, static), tools/ (check.py,
+check_kjv.py, similarity.py, contrast.py, keyword_plan.py, shots.js, functional.js), dist/ (14 pages, sitemap.xml,
+robots.txt, _redirects).
+
+Result: this is not the TanStack Start master the playbook expects. It is a static site generator Claude built on Nov
+12 2026: Jinja templates rendered by Python into finished HTML. No framework conversion is made in this run (the
+playbook forbids rewriting the architecture).
+
+| Item | Finding |
+|---|---|
+| Framework | None in the browser. Python 3 + Jinja2 3 + PyYAML at build time (`build.py`, 339 lines). Pillow makes the WebP sizes, openpyxl reads the keyword sheet |
+| Routing | One template per route in src/pages/ (YAML front matter + Jinja body). `index.html` is `/`, `404.html` is `/404.html`, every other file `x.html` becomes `/x/index.html` |
+| Server rendering | Every page is a finished file in dist/. Titles, descriptions, canonicals, Open Graph, JSON-LD (built by build.py from the front matter), headings, FAQs and every book card are in the raw HTML |
+| Deployment | Netlify project jazzy-kitsune-d2d250, repo-linked, production branch `main`, `publish = "dist"`, no build command. Every push to `main` is a production deploy. Never drag-and-drop (that lost the catalogue in July) |
+| Central config | src/data/site.json (business, social, analytics, footer quote, categories, nav, topic list) and data/books.json (every book). Shared header, footer, FAQ block, hero, book cards, covers and collages are templates and macros |
+| Metadata and schema | Front matter per page; build.py writes one JSON-LD @graph per page (Organization, WebSite on home, WebPage/AboutPage/CollectionPage, BreadcrumbList, ItemList of Book, FAQPage) |
+| robots and sitemap | Written by build.py from the page list (noindex pages and 404 left out) |
+| Forms | None |
+| Shared parts | Header (logo, nav with "More Topics" submenu, social icons, EN/ES), hero (text left, cover collage right), title band, breadcrumbs, book grid, collage, topic cards, sources list, FAQ (details/summary), Amazon author CTA, footer |
+| Commands | `python3 build.py`; checks `tools/check.py`, `tools/check_kjv.py`, `tools/similarity.py`, `tools/contrast.py`, `node tools/shots.js`, `node tools/functional.js`. No typecheck, lint or unit tests exist. Added for this run: `tools/qa/seo_raw.py` (raw HTML SEO) and `tools/qa/browser_qa.js` (every page in headless Chrome), copied from the dominionteeco.com run |
+
+Raw HTML returns all meaningful content: confirmed by reading dist/index.html and
+dist/bible-story-books-for-kids/index.html directly (title, description, canonical, one H1, JSON-LD, FAQ and every book
+card present with no JavaScript).
+
+Hard blockers: none.
+
+Report. Files changed: docs/playbook-run.md; tools/qa/seo_raw.py and tools/qa/browser_qa.js added (copied). Work
+completed: architecture verified and documented. Validation performed: `python3 build.py` rebuilt dist/ and `git
+status` showed no change to any built file, so the committed dist/ is exactly what the source produces. Failures or
+blockers: none. Remaining placeholders or missing information: none new.
+
+---
+
+## Prompt 3: Baseline and build plan
+
+Files inspected: all 14 routes in dist/, src/static/_redirects, sitemap.xml, robots.txt; `git status` of `main`
+(clean, nothing uncommitted to preserve; branches `build` and `ga4` left untouched).
+
+Route matrix:
+
+| Route | Type | Source | In nav | In sitemap | Indexable | Status at start |
+|---|---|---|---|---|---|---|
+| / | Home | src/pages/index.html | Logo | Yes | Yes | Built |
+| /books/ | Catalogue (services overview) | books.html + data/books.json | Yes | Yes | Yes | Built, 220 books |
+| /christian-childrens-books/ | Topic (service) | christian-childrens-books.html | Yes | Yes | Yes | Built |
+| /bible-story-books-for-kids/ | Topic | bible-story-books-for-kids.html | Yes | Yes | Yes | Built |
+| /bedtime-stories-for-kids/ | Topic | bedtime-stories-for-kids.html | Yes | Yes | Yes | Built |
+| /picture-books-for-kindergarten/ | Topic | picture-books-for-kindergarten.html | Submenu | Yes | Yes | Built |
+| /nature-books-for-kids/ | Topic | nature-books-for-kids.html | Submenu | Yes | Yes | Built |
+| /childrens-books-about-kindness/ | Topic | childrens-books-about-kindness.html | Submenu | Yes | Yes | Built |
+| /story-books-by-age/ | Topic | story-books-by-age.html | Submenu | Yes | Yes | Built |
+| /coloring-books-for-kids/ | Topic | coloring-books-for-kids.html | Submenu | Yes | Yes | Built |
+| /books-for-teens/ | Topic | books-for-teens.html | Submenu | Yes | Yes | Built |
+| /about/ | Supporting | about.html | Yes | Yes | Yes | Built |
+| /privacy-policy/ | Policy | privacy-policy.html | Footer | Yes | Yes | Built |
+| /404.html | Not found | 404.html | No | No | No (noindex) | Built |
+| /thank-you/ | Form success (proposed, Prompt 13) | thank-you.html | No | No | No (noindex) | To build |
+| /privacy-policy.html, /blog/* | Redirects (301) | src/static/_redirects | No | No | n/a | Live |
+
+All routes are static. No dynamic routes exist.
+
+Baseline results (before any change, recorded so later failures are not confused with these):
+
+| Check | Result |
+|---|---|
+| `python3 build.py` | 14 pages built; 10 photo spots waiting for pictures (cover collages stand in) |
+| tools/check.py | 14 pages, 0 errors, 0 warnings |
+| tools/check_kjv.py | 8 quotations, 0 mismatches |
+| tools/similarity.py | 36 topic-page pairs, 0.00% to 1.51% |
+| tools/contrast.py | every text pair passes AA |
+| tools/qa/seo_raw.py | 14 routes, 14 pass, sitemap 13 URLs |
+| tools/qa/browser_qa.js at 1440 and 390 | 36 problems: no Listen button on any of the 14 pages at either width (28), and at 390 the "Jump to the books" link lands under the 108 px sticky header on 9 pages (#shelf on 8 topic pages, #book-search on /books/) |
+
+Old-client information, placeholders, missing assets and integrations: no old-client text (the site was hand-built for
+Kid Story Books); placeholders are the 10 photo spots showing cover collages; missing: Listen button, the two newest
+books, the book sign-up form, a link to Dominion Book Co.
+
+Implementation plan by prompt:
+- 4: add the two workbooks to data/books.json; make every "220" count come from the data; add Dominion Book Co and
+  the book sign-up settings to site.json; old-identity check.
+- 5: brand tokens and contrast for the new parts (Listen button, form); nothing redesigned.
+- 6: Listen button on every page; jump-link landing fix; footer link to Dominion Book Co; header, menu and footer tests.
+- 7: homepage review and fixes, including a place for the new workbooks.
+- 8: /books/ (the services overview) with all books.
+- 9: each of the 9 topic pages, one at a time.
+- 10 and 11: no service areas; documented skip.
+- 12: About, privacy policy (form wording), 404.
+- 13: book sign-up form and /thank-you/.
+- 14: social links; no reviews.
+- 15: media inventory; Maurice's existing photos into the 10 waiting spots; Artistly only for what nothing fits.
+- 16 to 20: SEO, sweep, responsive and accessibility, functional, final checks.
+
+Conflict needing a decision: none. (The playbook wants a 1920x1080 photo behind every hero; this site's brief, approved
+by Maurice on Nov 12, uses a collage of real book covers instead. Kept; noted again in Prompt 15.)
+
+Report. Files changed: docs/playbook-run.md. Work completed: baseline and plan. Validation performed: every check
+above was run on the unchanged `main` build. Failures or blockers: the 36 baseline browser problems listed above (all
+pre-existing). Remaining placeholders or missing information: as in Prompt 1.
+
+---
