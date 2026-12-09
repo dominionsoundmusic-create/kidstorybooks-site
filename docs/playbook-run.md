@@ -723,3 +723,38 @@ Failures or blockers: none for the run. Launch item: Netlify form detection (del
 
 ---
 
+## Prompt 14: Reviews, social links and business profiles
+
+Files inspected: site.json (`social`), INTAKE.md, macros.html (`social`, `icon`), header and footer partials; every
+outside link in dist/ (58 distinct addresses besides the 222 Amazon book pages).
+
+| Integration | Status |
+|---|---|
+| Customer reviews | None exist. None added, none quoted, no names. The old made-up testimonials stay removed (grep for "testimonial", "5-star", "five star", "review" claims: 0) |
+| Review widget, review badge | None approved; none added |
+| Google Business Profile | None (online author site, no storefront); no link, no map |
+| Facebook | https://www.facebook.com/bestkidstorybooks: icon in the header and footer of every page, the footer "send a message" line, About and privacy policy |
+| Instagram | https://www.instagram.com/bestkidstorybooks/: icon in header and footer |
+| TikTok | https://www.tiktok.com/@bestkidstorybooks: icon in header and footer |
+| Pinterest, YouTube | Addresses unknown (INTAKE.md); no icon shown, per "icons only when valid URLs exist" |
+| Amazon author page | https://www.amazon.com/author/dominionpublishing on every page (CTA band, footer, hero buttons) |
+| Dominion Book Co | https://dominionbookco.com/ (footer, About, thank-you page) |
+| 70namesofgod.com | Kids workbook details link on the home page |
+| Trust badges, memberships | None exist; none added |
+
+Icon links: inline SVG icons (Facebook, Instagram, TikTok), each with an aria-label "Kid Story Books on Facebook (opens
+in a new tab)" and so on; white circles on the sky header, sky circles on the navy footer; yellow on hover; the
+standard navy-and-yellow focus ring in the header and a yellow ring in the footer. Every outside link opens in a new tab
+with rel noopener (browser_qa.js and functional.js both check this on every page: 0 problems).
+
+Not verified: that each social profile opens the right live account. This workspace cannot reach facebook.com,
+instagram.com, tiktok.com or amazon.com (its network allows only a few hosts), and checking them in Maurice's Chrome
+would have meant stopping to ask which of his two connected browsers to use. The addresses are the ones in INTAKE.md
+and were checked against his live pages on Nov 12; they are unchanged in this run. A working social link would not
+prove a widget works either; there are no widgets.
+
+Report. Files changed: this log only (nothing needed changing). Validation performed: link inventory from dist/;
+browser_qa.js and functional.js link checks. Failures or blockers: none. Remaining: Pinterest URL.
+
+---
+
