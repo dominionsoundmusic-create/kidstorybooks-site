@@ -666,3 +666,60 @@ Failures or blockers: none. Remaining: privacy wording for the form (Prompt 13);
 
 ---
 
+## Prompt 13: Contact and form experiences
+
+Files inspected: INTAKE.md (contact), site.json, the book sign-up form on Maurice's 70namesofgod.com
+(templates/partials/book-news.html and its thank-you page), the privacy policy, the Netlify project record.
+
+Contact: INTAKE.md confirms no phone, no email and no contact form; contact is the Kid Story Books Facebook page's
+Message button. That stays as it is (footer on every page, About page, privacy policy). No phone or email link was
+added, and no calendar.
+
+The approved form: Maurice decided on Dec 4 2026 to put a "let me know when your new book comes out" sign-up on all his
+book websites (Netlify form `book-news`, checked daily, sign-ups going into GoHighLevel with the tag "Book News"). It was
+missing here. Added:
+- src/templates/partials/book-news.html: "Hear about the next children's book first", a white form box with a navy
+  border on a sky-blue band (first name optional, email required, navy button "Tell me when the next book comes out",
+  "For grown-ups only" and a privacy policy link). Same Netlify form name (`book-news`), honeypot field (`bot-field`)
+  and hidden `site` field ("Kid Story Books") as his other book sites, so all sign-ups arrive in one place and say which
+  site they came from. Values come from site.json `book_news`.
+- Placed by the page layout at the bottom of every page except 404 and the thank-you page. It is plain HTML in the
+  page, so it renders on the first load with no script.
+- src/pages/thank-you.html (new): /thank-you/, noindex, "You are on the list", links back to the books and to Dominion
+  Book Co. Not in the sitemap.
+- Band color: first built on yellow, but most pages end with the yellow Amazon band, which made two yellow bands in a
+  row; changed to sky blue (navy text on sky 5.95:1).
+- Privacy policy updated (date Dec 9 2026): the short version, "Information we collect" (what the form takes, what it
+  is used for, Netlify and the email list, never sold or shared, one-click leave) and a line for the Listen button
+  (your browser's own reading voice; nothing sent to us). The meta description no longer says the site has no forms.
+- tools/check.py and browser_qa.js taught that /thank-you/ is a noindex page with no FAQs, no Listen bar and no hero
+  buttons (it fails loudly if it is ever indexable or in the sitemap).
+
+Tests (tools/qa/p13_form.js, new; nothing was sent to Netlify):
+
+| Test | Result |
+|---|---|
+| Raw HTML, every page | 13 pages have exactly one `book-news` form with data-netlify, form-name and honeypot; 404 and /thank-you/ have none |
+| Direct load, refresh | Form visible |
+| Internal navigation, back, forward | Form visible on each page reached |
+| Resize 1440 to 390 | Form visible, no sideways scroll |
+| JavaScript off | Form renders |
+| Labels | Every input has a label tied to it |
+| Honeypot | Off screen |
+| Empty email, "not-an-email" | Browser blocks the submit |
+| Valid entry | Posts to /thank-you/ with form-name=book-news, site=Kid Story Books, first_name, email (the request was caught by the local test server, not sent anywhere); thank-you page shows "You are on the list" |
+| Screens | Looked at the form at 1440 and 390: two fields side by side on desktop, stacked on phones, clear borders, no white on white |
+
+Not verified: delivery. Netlify's form detection on this project currently reads "not enabled" (Netlify connector,
+Prompt 1), so after the push the form will show but Netlify will not collect entries until form detection is turned on
+for jazzy-kitsune-d2d250 (Project configuration, Forms). That is a Netlify setting, so it waits for Maurice's okay; then
+one test sign-up from his phone, and the GoHighLevel "Book News" step his other book sites use.
+
+Report. Files changed: src/templates/partials/book-news.html (new), src/pages/thank-you.html (new),
+src/templates/layouts/page.html, src/pages/404.html, src/pages/privacy-policy.html, tools/check.py,
+tools/qa/browser_qa.js, tools/qa/p13_form.js (new), tools/contrast.py, dist/ (rebuilt, now 15 pages). Validation: the
+table above; check.py 15 pages 0 errors; seo_raw.py 15 of 15 pass; browser_qa.js 15 pages at 1440 and 390, 0 problems.
+Failures or blockers: none for the run. Launch item: Netlify form detection (delivery).
+
+---
+

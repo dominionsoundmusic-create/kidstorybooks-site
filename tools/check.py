@@ -27,7 +27,8 @@ BANNED = [r"your trusted partner", r"one-stop", r"look no further", r"\bunmatche
           r"elevate your", r"in today's world", r"\bdelve", r"\btapestry", r"\bembark", r"testimonial",
           r"5-star", r"five[- ]star", r"#1\b", r"guarantee", r"best-selling", r"bestselling", r"lorem",
           r"\bTODO\b", r"award-winning", r"\bcolour", r"\bfavourite", r"\bpersonalis"]
-NO_FAQ = {"/privacy-policy/", "/404.html"}
+NO_FAQ = {"/privacy-policy/", "/404.html", "/thank-you/"}
+NOINDEX = {"/404.html", "/thank-you/"}  # 404 and the sign-up thank-you page
 
 
 class Parser(HTMLParser):
@@ -148,13 +149,16 @@ def main():
             warn(f"description {len(d)} chars")
         titles[p.title].append(url)
         descs[d].append(url)
-        if url != "/404.html":
+        if url not in NOINDEX:
             if p.canonical != ORIGIN + url:
                 err(f"canonical {p.canonical} != {ORIGIN + url}")
             if f"<loc>{ORIGIN}{url}</loc>" not in sitemap:
                 err("missing from sitemap.xml")
-        elif not noindex:
-            err("404 page must be noindex")
+        else:
+            if not noindex:
+                err("must be noindex")
+            if f"<loc>{ORIGIN}{url}</loc>" in sitemap:
+                err("noindex page listed in sitemap.xml")
         for k in ("og:title", "og:description", "og:url", "og:image"):
             if not p.meta.get(k, "").strip():
                 err(f"missing {k}")

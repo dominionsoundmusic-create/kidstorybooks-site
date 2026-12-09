@@ -1,0 +1,20 @@
+{# "Tell me when the next book comes out" sign-up (Netlify form book-news, same form name as Maurice's other book sites). #}
+<section class="band band--sky book-news" aria-labelledby="book-news-title">
+<div class="rail book-news__grid">
+<div class="book-news__text">
+<h2 id="book-news-title">Hear about the next children's book first</h2>
+<p>Maurice Johnson keeps writing new books for children. Leave your email and you will get a short note when a new one comes out on Amazon. Nothing else, and you can leave the list with one click.</p>
+</div>
+<form class="book-news__form" name="{{ site.book_news.form_name }}" method="POST" action="{{ site.book_news.thank_you }}" data-netlify="true" netlify-honeypot="bot-field">
+<input type="hidden" name="form-name" value="{{ site.book_news.form_name }}">
+<input type="hidden" name="site" value="{{ site.book_news.site_label }}">
+<p class="book-news__trap" aria-hidden="true"><label>Leave this empty: <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
+<div class="book-news__field"><label class="book-news__label" for="bn-name">First name <span>(optional)</span></label>
+<input class="book-news__input" id="bn-name" name="first_name" type="text" autocomplete="given-name"></div>
+<div class="book-news__field"><label class="book-news__label" for="bn-email">Email</label>
+<input class="book-news__input" id="bn-email" name="email" type="email" autocomplete="email" required></div>
+<button class="btn btn--navy book-news__btn" type="submit">Tell me when the next book comes out</button>
+<p class="book-news__small">For grown-ups only. We only email about new books and never sell or share your address. See the <a href="/privacy-policy/">privacy policy</a>.</p>
+</form>
+</div>
+</section>

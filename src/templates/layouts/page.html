@@ -30,4 +30,5 @@
 </div>
 {% if page.faqs %}{% include "partials/faq.html" %}{% endif %}
 {% block after %}{% endblock %}
+{% if not page.no_news | default(false) %}{% include "partials/book-news.html" %}{% endif %}
 {% endblock %}

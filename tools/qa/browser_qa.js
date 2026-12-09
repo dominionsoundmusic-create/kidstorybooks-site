@@ -113,8 +113,8 @@ function pages() {
       });
       if (u !== '/404.html' && r.h1 !== 1) P(u, w, `${r.h1} H1s`);
       if (u === '/404.html' && r.h1 !== 1) P(u, w, `${r.h1} H1s`);
-      if (!['/404.html', '/privacy-policy/', '/privacy/', '/terms/', '/contact/thanks/'].includes(u) && r.ctas < 2) P(u, w, `hero CTAs ${r.ctas}`);
-      if (u !== '/404.html' && !r.listen) P(u, w, 'no Listen button');
+      if (!['/404.html', '/privacy-policy/', '/privacy/', '/terms/', '/contact/thanks/', '/thank-you/'].includes(u) && r.ctas < 2) P(u, w, `hero CTAs ${r.ctas}`);
+      if (!['/404.html', '/thank-you/'].includes(u) && !r.listen) P(u, w, 'no Listen button');
       if (!r.lang) P(u, w, 'no language toggle');
       if (r.overflow > 0) P(u, w, `sideways scroll ${r.overflow}px`);
       if (r.broken.length) P(u, w, 'broken images ' + r.broken.join(' '));

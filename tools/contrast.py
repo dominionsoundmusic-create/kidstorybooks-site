@@ -42,7 +42,7 @@ NONTEXT = [
     ("navy", "white", "focus ring on white"), ("navy", "sky", "focus ring / icons on header"),
     ("navy", "yellow", "focus ring on yellow"), ("yellow", "navy", "focus ring in footer"),
     ("navy", "sky", "footer social icon glyph on sky circle"), ("sky", "navy", "footer social circle on navy"),
-    ("navy", "white", "sign-up input border on white box"), ("navy", "yellow", "sign-up box border on yellow band"),
+    ("navy", "white", "sign-up input border on white box"), ("navy", "sky", "sign-up box border on sky band"),
 ]
 
 
