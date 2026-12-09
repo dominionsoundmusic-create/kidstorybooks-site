@@ -366,3 +366,53 @@ Pinterest URL.
 
 ---
 
+## Prompt 7: Homepage
+
+Files inspected: src/pages/index.html, layouts/page.html, macros.html, site.css; full-page screenshots of the home page
+at 1440 (before and after) read section by section.
+
+Hero (checked against the prompt):
+
+| Requirement | Home page |
+|---|---|
+| One clear H1 | "Children's Books for Reading Together" (one H1 on the page) |
+| Short supporting statement | "Kid Story Books is home to 222 children's books by Maurice Johnson: Christian stories, Bible stories, bedtime stories, nature books, coloring books and more. Every book is sold on Amazon." |
+| Two useful CTAs | "Browse all 222 books" (/books/) and "Shop on Amazon" (author page, new tab) |
+| Background video | None exists for this brand; not invented. The hero visual is a collage of 12 real covers (8 shown on desktop, 6 on phones), per the approved brief |
+| Hero media not lazy | The 12 hero covers load eagerly; the first is preloaded, the first three have fetchpriority high |
+| No arrow overlay | None |
+| Height | 529 px tall at 1440x900 with the main button at 487 px (above the fold); 498 px at 390x844 with the main button at 416 px. The playbook asks for a full-viewport desktop hero; Maurice's brief for this site (Nov 12, "too spaced out") caps it at about 620 px, and the client's requirement wins. Recorded as an intentional difference |
+
+Sections found (in order): hero; Listen bar; "Pick a shelf" (4 category cards: Christian, Bible stories, Bedtime,
+Nature); "Featured children's books" (12 books, sky band); "Children's books to read together" (who the books are
+for, how the site works, cover collage); "Find books by topic" (all 9 topic pages); FAQ (5); Amazon author CTA (yellow
+band).
+
+What the prompt asks for that was missing, and what was done:
+- Newest books / differentiator: the home page did not mention Maurice's two newest children's books. Added "New: 70
+  Names of God for Kids" right under the shelves: the two real covers (his own cover files, copied from the 70 Names
+  of God site and served as WebP at 480 and 800 wide), what the books are (two KJV Bible workbooks for ages 7 to 12,
+  Book 1 Names 1 to 35, Book 2 Names 36 to 70, each name with a Bible story, the Hebrew word, an activity, a memory
+  verse, a prayer and a coloring page, 8.5 by 11 inch color paperbacks), a button to each book on Amazon and a link to
+  the full description on 70namesofgod.com. Every fact comes from Maurice's own 70namesofgod.com book page and his
+  notes; nothing about the books' contents was invented.
+- Process: added "How Kid Story Books works", three numbered steps (pick a book here, tap Buy on Amazon, read it
+  together). A first draft of step 3 said "Christian titles quote the King James Bible, word for word"; that is a claim
+  about the books' insides, which is not confirmed, so it was rewritten before the build.
+- Service area: not applicable (Amazon ships the books); the steps say so.
+- Trust signals and reviews: none exist and none were added. The real covers and the author's name are the trust
+  signals.
+- Layout variety: the new sections use a cover pair beside text and a numbered step row, so the page is not a run of
+  identical card grids.
+
+Report. Files changed: src/pages/index.html, src/templates/site.css, src/static/images/70-names-of-god-for-kids-book-1-
+cover.jpg and -book-2-cover.jpg (new, plus WebP copies in src/static/images/w/), dist/ (rebuilt). Validation performed:
+raw HTML of dist/index.html read (H1, both new sections, all links present without JavaScript); seo_raw.py: / PASS;
+check.py 0 errors; browser_qa.js on all 14 pages at 1920, 1440 and 390: 0 problems (one H1, two hero CTAs, Listen,
+EN/ES, links, contrast, touch targets, no sideways scroll); hero and button positions measured in the browser as above;
+screenshots of the new sections at 1440 looked at. Failures or blockers: none. Not verified: how the real Amazon covers
+look (Amazon's image server is blocked from this workspace, so screenshots show the colored title blocks that stand in
+when a cover fails). Remaining placeholders: the 4 shelf-card photos (Prompt 15).
+
+---
+

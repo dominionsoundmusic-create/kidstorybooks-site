@@ -170,6 +170,13 @@ ul[role="list"] { list-style: none; margin: 0; padding: 0; }
 .sect-head h2, .sect-head p { margin-bottom: 0; }
 
 /* ---------- photo / collage ---------- */
+.newbooks { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; align-self: center; }
+.newbooks .photo img { border-radius: 8px; box-shadow: 0 6px 16px rgba(22, 33, 62, .22); max-height: 460px; object-fit: contain; }
+.sect--new .btns { margin-top: 4px; }
+.small-link { margin-top: 12px; font-size: .95rem; }
+.steps { counter-reset: step; }
+.steps > li { counter-increment: step; position: relative; padding-left: 58px; }
+.steps > li::before { content: counter(step); position: absolute; left: 14px; top: 14px; width: 32px; height: 32px; border-radius: 50%; background: var(--navy); color: var(--white); font-weight: 900; display: flex; align-items: center; justify-content: center; }
 .photo { margin: 0; }
 .photo img { width: 100%; border-radius: var(--radius); display: block; }
 .collage { margin: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; padding: 14px; border-radius: var(--radius); background: var(--sky-soft); }
