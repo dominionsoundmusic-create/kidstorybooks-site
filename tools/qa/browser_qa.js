@@ -152,6 +152,8 @@ function pages() {
       jump.forEach(j => P(u, w, 'jump link ' + j));
       // Listen button
       if (r.listen) {
+        const stopShown = await page.evaluate(() => { const st = document.querySelector('[data-listen-stop]'); return st ? getComputedStyle(st).display !== 'none' : false; });
+        if (stopShown) P(u, w, 'Stop button showing before Listen is tapped');
         const lr = await page.evaluate(async () => { const b = document.querySelector('[data-listen-play]') || document.querySelector('[data-listen]'); if (b.offsetParent === null && getComputedStyle(b).position !== 'fixed') return 'hidden'; b.click(); for (let i = 0; i < 30 && !window.__spoken.length; i++) await new Promise(r => setTimeout(r, 100)); const n = window.__spoken.length; const st = document.querySelector('[data-listen-stop]'); if (st && !st.hidden) st.click(); return n; });
         if (lr === 'hidden' || !(lr > 0)) P(u, w, 'Listen button did not read anything (' + lr + ')');
       }

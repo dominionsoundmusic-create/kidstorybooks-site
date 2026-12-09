@@ -244,6 +244,7 @@ html:not(.js) .tools, html:not(.js) .more { display: none; }
 .listen__btn { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 8px 18px; border-radius: 999px; border: 2px solid var(--navy); background: var(--navy); color: var(--white); font: 800 1rem/1.2 var(--font); cursor: pointer; }
 .listen__btn:hover { background: var(--navy-2); }
 .listen__stop { background: var(--white); color: var(--navy); }
+.listen__btn[hidden] { display: none; }
 .listen__stop:hover { background: var(--yellow-soft); }
 .listen.is-on .listen__play { background: var(--yellow); color: var(--navy); }
 .listen__btn[disabled] { cursor: default; opacity: 1; background: var(--white); color: var(--navy); }

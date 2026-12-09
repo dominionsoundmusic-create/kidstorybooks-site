@@ -416,3 +416,46 @@ when a cover fails). Remaining placeholders: the 4 shelf-card photos (Prompt 15)
 
 ---
 
+## Prompt 8: Services overview (the full book list, /books/)
+
+Files inspected: src/pages/books.html, macros.html (book_card, topic_cards), site.json (`categories`, `topics`),
+tools/functional.js; screenshot of /books/ at 1440.
+
+The approved overview route is /books/ (SERVICES.md: "childrens books list", every book with category filters and a
+search box). Checked against the prompt:
+
+| Requirement | /books/ |
+|---|---|
+| One service-focused H1 | "Children's Books List: All 222 Titles" |
+| Concise introduction | Hero line plus "This children's books list holds all 222 titles. Tap a shelf to narrow it down, or type a word from the title." |
+| Every approved "service" | All 222 books, every one in the raw HTML (works with JavaScript off); 6 shelf filters with live counts from the data; search by title word; 48 at a time with Show more |
+| Links to every individual page | Missing before: the page linked only 4 of the 9 topic pages, in one sentence. Now an "Or start with a topic" band lists all 9 topic pages as cards with a one-line description each (from site.json `topics`, so the list stays in step with the menu and footer) |
+| Grouping | The 6 shelves (children's stories, Christian, nature and science, cookbooks, coloring and activity, teens) |
+| Imagery | Real covers on every card; hero cover collage |
+| Conversion section | Amazon author CTA band; every card has Buy on Amazon |
+| Two hero CTAs | "Search the list" (jumps to the search box) and "Shop on Amazon" |
+| From central config | Books from data/books.json, shelves from site.json `categories`, topics from site.json `topics`; no book or count is typed in the page |
+
+The topic-card descriptions were checked against the real titles (for example "Quiet Strength, daily affirmations and
+Black history" for teens matches Quiet Strength Volumes 1 to 5, Daily Affirmations for Victorious Teens and
+Celebrating Black History; "Holiday, unicorn, train and puzzle books" matches the 9 coloring titles).
+
+Found and fixed while checking the screenshot: the Listen bar's Stop button showed before anything was playing, on every
+page. Its `hidden` attribute was being overridden by the button's `display: inline-flex`. Added `.listen__btn[hidden]
+{ display: none; }` and a new check in browser_qa.js ("Stop button showing before Listen is tapped"). Proof the check
+works: with the fix removed it reports the problem on all 13 pages; with the fix, 0. Tested by hand in the browser: Stop
+is hidden at first, shows while reading (the play button reads "Pause"), hides again after Stop with the status
+"Stopped."
+
+tools/functional.js had the old counts typed in (65 Christian, 220 books), so two of its checks failed after the two
+new books were added; it now reads the counts from data/books.json.
+
+Report. Files changed: src/pages/books.html, src/templates/site.css, tools/functional.js, tools/qa/browser_qa.js,
+dist/ (rebuilt). Validation performed: tools/functional.js 21 passed, 0 failed (first batch 48, Show more adds 48, Teens
+filter 9, Christian filter 48 of 67 then all 67, search "noah" finds Noah's Ark, empty search message, all 222 books
+visible with JavaScript off); check.py confirms every ASIN in data/books.json is on /books/; browser_qa.js all 14 pages
+at 1440 and 390: 0 problems; every topic link on /books/ returns 200. Failures or blockers: none. Remaining
+placeholders: none on this page.
+
+---
+

@@ -1,6 +1,7 @@
 // Functional QA (Playbook Prompt 19): menu, submenu, /books/ filter + search + batches, EN/ES cookie,
 // cover fallback, external link attributes, 404, and the catalogue with JavaScript turned off.
 const { chromium } = require('playwright');
+const BOOKS = require('../data/books.json'); const N = BOOKS.length; const NCHR = BOOKS.filter(b => b.category === 'christian').length; // counts come from the data, never typed
 const http = require('http'), fs = require('fs'), path = require('path');
 const DIST = path.resolve(__dirname, '..', 'dist');
 const srv = http.createServer((q, r) => {
@@ -48,7 +49,7 @@ srv.listen(0, async () => {
   await pg.click('.filter[data-filter="teens"]');
   check('/books/: Teens filter shows 9', await vis() === 9);
   await pg.click('.filter[data-filter="christian"]');
-  check('/books/: Christian filter shows 48 of 65 then all after Show more', await vis() === 48 && (await pg.click('#show-more'), await vis()) === 65);
+  check(`/books/: Christian filter shows 48 of ${NCHR} then all after Show more`, await vis() === 48 && (await pg.click('#show-more'), await vis()) === NCHR);
   await pg.click('.filter[data-filter="all"]');
   await pg.fill('#book-search', 'noah');
   check('/books/: search "noah" finds Noah\'s Ark', await vis() === 1 && (await pg.textContent('#book-list .book:not([hidden]) .book__title')).includes("Noah"));
@@ -73,7 +74,7 @@ srv.listen(0, async () => {
   pg = await ctx.newPage();
   await pg.route(/^https?:\/\/(?!127)/, r => r.abort());
   await pg.goto(base + '/books/');
-  check('no JS: all 220 books visible on /books/', await pg.evaluate(() => [...document.querySelectorAll('#book-list .book')].filter(c => c.offsetParent).length) === 220);
+  check(`no JS: all ${N} books visible on /books/`, await pg.evaluate(() => [...document.querySelectorAll('#book-list .book')].filter(c => c.offsetParent).length) === N);
   check('no JS: nav links visible', await pg.isVisible('.site-nav__link[href="/about/"]'));
   await ctx.close();
   await b.close(); srv.close();
